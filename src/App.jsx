@@ -9,6 +9,13 @@ import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import Profile from './components/Profile.jsx';
+import Workout from './components/Workout.jsx';
+
+import Members from './components/Members.jsx';
+import UserManagement from './components/UserManagement.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+
+import AdminRegister from './components/AdminRegister.jsx';
 
 const App = () => {
   const appStyle = {
@@ -39,6 +46,16 @@ const App = () => {
               <Route path="/register" element={<Register />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/workout" element={<Workout />} />
+
+              <Route path="/members" element={<Members />} />
+              <Route path="/user-management" element={
+                <ProtectedRoute adminOnly={true}>
+                  <UserManagement />
+                </ProtectedRoute>
+              } />
+
+              <Route path="/admin-register" element={<AdminRegister />} />
             </Routes>
           </main>
           <Footer />

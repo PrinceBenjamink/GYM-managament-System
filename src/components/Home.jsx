@@ -1,71 +1,122 @@
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { homeStyles } from '../styles/Home.js';
+import { HomeStyled } from '../styles/Home.js';
 
 const Home = () => {
   const { colors } = useTheme();
   
   return (
-    <div style={{
-      ...homeStyles.container,
-      backgroundColor: colors.background,
-      color: colors.text,
-      animation: 'fadeIn 0.5s ease-in'
-    }}>
-      <section style={homeStyles.hero}>
-        <h1 style={homeStyles.heroTitle}>Transform Your Body</h1>
-        <p style={homeStyles.heroSubtitle}>
-          Join thousands of members achieving their fitness goals
-        </p>
-        <Link to="/register" style={homeStyles.ctaButton}>
-          Get Started Today
-        </Link>
-      </section>
+    <HomeStyled>
+      <div className="home-container">
+        <section className="hero">
+          <div className="hero-content">
+            <div className="hero-left">
+              <span className="hero-badge">Premium Fitness Solutions</span>
+              <h1 className="hero-title">
+                Professional <span className="highlight">Fitness Excellence</span>
+              </h1>
+              <p className="hero-description">
+                Experience world-class fitness facilities with certified personal trainers, cutting-edge equipment, and comprehensive wellness programs designed for optimal results.
+              </p>
+              <div className="hero-buttons">
+                <Link to="/register" className="btn-primary">
+                  Begin Membership
+                </Link>
+                <Link to="/about" className="btn-secondary">
+                  <i className="fas fa-info-circle"></i>
+                  Learn More
+                </Link>
+              </div>
+              <div className="hero-stats">
+                <div className="stat">
+                  <span className="stat-number">5K+</span>
+                  <span className="stat-label">Happy Clients</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-number">24/7</span>
+                  <span className="stat-label">Gym Access</span>
+                </div>
+                <div className="stat">
+                  <span className="stat-number">100+</span>
+                  <span className="stat-label">Equipment</span>
+                </div>
+              </div>
+            </div>
+            <div className="hero-right">
+              <div className="hero-image-container">
+                <img 
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=700&fit=crop" 
+                  alt="Fitness Training" 
+                  className="hero-image"
+                />
+                <div className="floating-card card-1">
+                  <i className="fas fa-dumbbell"></i>
+                  <span>Strength Training</span>
+                </div>
+                <div className="floating-card card-2">
+                  <i className="fas fa-heartbeat"></i>
+                  <span>Cardio Workouts</span>
+                </div>
+                <div className="floating-card card-3">
+                  <i className="fas fa-users"></i>
+                  <span>Group Classes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section style={homeStyles.features}>
-        <h2 style={{ ...homeStyles.featuresTitle, color: colors.text }}>Why Choose Us?</h2>
-        <div style={homeStyles.featuresGrid}>
-          <div style={{
-            ...homeStyles.featureCard,
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            boxShadow: `0 4px 6px ${colors.shadow}`
-          }}>
-            <img
-              src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop"
-              alt="Modern Equipment"
-              style={homeStyles.featureImage}
-            />
-            <h3 style={{ ...homeStyles.featureTitle, color: colors.text }}>Modern Equipment</h3>
-            <p style={{ ...homeStyles.featureText, color: colors.textSecondary }}>
-              State-of-the-art fitness equipment to help you achieve your goals
-            </p>
-          </div>
-          <div style={homeStyles.featureCard}>
-            <img
-              src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&h=300&fit=crop"
-              alt="Expert Trainers"
-              style={homeStyles.featureImage}
-            />
-            <h3 style={homeStyles.featureTitle}>Expert Trainers</h3>
-            <p style={homeStyles.featureText}>
-              Certified professionals ready to guide you on your fitness journey
-            </p>
-          </div>
-          <div style={homeStyles.featureCard}>
-            <img
-              src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=300&fit=crop"
-              alt="Flexible Schedule"
-              style={homeStyles.featureImage}
-            />
-            <h3 style={homeStyles.featureTitle}>Flexible Schedule</h3>
-            <p style={homeStyles.featureText}>
-              Open 24/7 to fit your busy lifestyle
-            </p>
+      <section className="features">
+        <div className="container">
+          <h2 className="heading">Why We're Different</h2>
+          <div className="features-grid">
+            {[
+              { 
+                icon: 'fas fa-medal', 
+                value: '15+', 
+                name: 'Awards Won',
+                image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop',
+                circularClass: 'circular__parent1',
+                boxClass: 'box1'
+              },
+              { 
+                icon: 'fas fa-graduation-cap', 
+                value: '25+', 
+                name: 'Certified Trainers',
+                image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=300&fit=crop',
+                circularClass: 'circular__parent2',
+                boxClass: 'box2'
+              },
+              { 
+                icon: 'fas fa-clock', 
+                value: '12', 
+                name: 'Years Established',
+                image: 'https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?w=400&h=300&fit=crop',
+                circularClass: 'circular__parent3',
+                boxClass: 'box3'
+              }
+            ].map((item, index) => (
+              <div key={index} className="box">
+                <div className="box__content" style={{backgroundImage: `url(${item.image})`}}>
+                  <div className="overlay-content">
+                    <div className={item.circularClass}>
+                      <div className="circle">
+                        <i className={item.icon}></i>
+                      </div>
+                    </div>
+                    <div className="value">{item.value}</div>
+                    <div className="name">{item.name}</div>
+                  </div>
+                </div>
+                <div className={item.boxClass}></div>
+              </div>
+            ))
+          }
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </HomeStyled>
   );
 };
 

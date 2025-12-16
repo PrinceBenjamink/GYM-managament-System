@@ -1,17 +1,24 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { profileStyles } from '../styles/Profile.js';
+import { ProfileStyled } from '../styles/Profile.js';
+import api from '../services/api.js';
 
 const Profile = () => {
   const [user, setUser] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ name: '', email: '' });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
   const { colors } = useTheme();
 
   useEffect(() => {
     const userData = localStorage.getItem('user');
     if (userData) {
-      setUser(JSON.parse(userData));
+      const parsedUser = JSON.parse(userData);
+      setUser(parsedUser);
+      setEditForm({ name: parsedUser.name, email: parsedUser.email });
     } else {
       navigate('/login');
     }
@@ -24,16 +31,51 @@ const Profile = () => {
     }
   };
 
+  const handleEdit = () => {
+    setIsEditing(true);
+    setError('');
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    setEditForm({ name: user.name, email: user.email });
+    setError('');
+  };
+
+  const handleSave = async () => {
+    if (!editForm.name.trim() || !editForm.email.trim()) {
+      setError('Name and email are required');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await api.put(`/users/${user.id}`, editForm);
+      if (response.data.success) {
+        const updatedUser = { ...user, ...editForm };
+        setUser(updatedUser);
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+        setIsEditing(false);
+        setError('');
+      }
+    } catch (error) {
+      setError(error.response?.data?.message || 'Failed to update profile');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    setEditForm({ ...editForm, [e.target.name]: e.target.value });
+  };
+
   if (!user) {
     return (
-      <div style={{ 
-        textAlign: 'center', 
-        padding: '4rem',
-        color: colors.text,
-        animation: 'fadeIn 0.5s ease-in'
-      }}>
-        <div style={{ fontSize: '1.5rem' }}>Loading...</div>
-      </div>
+      <ProfileStyled>
+        <div className="loading">
+          <div className="loading-text">Loading...</div>
+        </div>
+      </ProfileStyled>
     );
   }
 
@@ -44,158 +86,141 @@ const Profile = () => {
   ];
 
   return (
-    <div style={{
-      ...profileStyles.container,
-      backgroundColor: colors.background,
-      color: colors.text,
-      animation: 'fadeIn 0.5s ease-in'
-    }}>
-      <div style={profileStyles.header}>
-        <h1 style={{ ...profileStyles.title, color: colors.text }}>My Profile</h1>
-        <p style={{ ...profileStyles.subtitle, color: colors.textSecondary }}>Manage your account and preferences</p>
-      </div>
+    <ProfileStyled>
+      <div className="container">
+        <div className="header">
+          <h1 className="title">My Profile</h1>
+          <p className="subtitle">Manage your account and fitness journey</p>
+        </div>
 
-      <div style={{
-        ...profileStyles.profileCard,
-        backgroundColor: colors.surface,
-        border: `1px solid ${colors.border}`,
-        boxShadow: `0 4px 20px ${colors.shadow}`
-      }}>
-        <div style={profileStyles.avatarSection}>
-          <div style={profileStyles.avatarContainer}>
-            <img
-              src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                user.name
-              )}&size=180&background=667eea&color=fff&bold=true`}
-              alt="Profile"
-              style={profileStyles.avatar}
-            />
-            <button
-              style={profileStyles.editAvatarButton}
-              title="Edit Avatar"
-              onMouseEnter={(e) => {
-                e.target.style.backgroundColor = '#5568d3';
-                e.target.style.transform = 'scale(1.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.backgroundColor = '#667eea';
-                e.target.style.transform = 'scale(1)';
-              }}
-            >
-              ✏️
+        <div className="profile-card">
+          <div className="avatar-section">
+            <div className="avatar-container">
+              <img
+                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                  user.name
+                )}&size=180&background=3b82f6&color=fff&bold=true`}
+                alt="Profile"
+                className="avatar"
+              />
+              <button className="edit-avatar-button" title="Edit Avatar">
+                <i className="fas fa-camera"></i>
+              </button>
+            </div>
+            <div className="user-name">{user.name}</div>
+            <div className="user-role">Premium Member</div>
+          </div>
+
+          <div className="info-section">
+            <h3 className="section-title">Personal Information</h3>
+            {error && <div style={{ color: '#ef4444', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
+            <div className="info-grid">
+              <div className="info">
+                <label className="label">
+                  <i className="fas fa-user"></i> Full Name
+                </label>
+                {isEditing ? (
+                  <input
+                    type="text"
+                    name="name"
+                    value={editForm.name}
+                    onChange={handleInputChange}
+                    style={{
+                      width: '100%',
+                      padding: '8px 12px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '8px',
+                      fontSize: '1rem'
+                    }}
+                  />
+                ) : (
+                  <div className="value">{user.name}</div>
+                )}
+              </div>
+              <div className="info">
+                <label className="label">
+                  <i className="fas fa-envelope"></i> Email Address
+                </label>
+                {isEditing ? (
+                  <input
+                    type="email"
+                    name="email"
+                    value={editForm.email}
+                    onChange={handleInputChange}
+                    style={{
+                      width: '100%',
+                      padding: '8px 12px',
+                      border: '2px solid #e2e8f0',
+                      borderRadius: '8px',
+                      fontSize: '1rem'
+                    }}
+                  />
+                ) : (
+                  <div className="value">{user.email}</div>
+                )}
+              </div>
+              <div className="info">
+                <label className="label">
+                  <i className="fas fa-id-card"></i> User ID
+                </label>
+                <div className="value">{user.id}</div>
+              </div>
+              <div className="info">
+                <label className="label">
+                  <i className="fas fa-calendar"></i> Member Since
+                </label>
+                <div className="value">
+                  {new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="info-section">
+            <h3 className="section-title">Fitness Statistics</h3>
+            <div className="stats-grid">
+              {stats.map((stat, index) => (
+                <div key={index} className="stat-box">
+                  <div className="stat-value">{stat.value}</div>
+                  <div className="stat-label">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="actions">
+            <Link to="/dashboard" className="button secondary-button">
+              <i className="fas fa-arrow-left"></i> Back to Dashboard
+            </Link>
+            {isEditing ? (
+              <>
+                <button 
+                  className="button primary-button" 
+                  onClick={handleSave}
+                  disabled={loading}
+                >
+                  <i className="fas fa-save"></i> {loading ? 'Saving...' : 'Save Changes'}
+                </button>
+                <button className="button secondary-button" onClick={handleCancel}>
+                  <i className="fas fa-times"></i> Cancel
+                </button>
+              </>
+            ) : (
+              <button className="button primary-button" onClick={handleEdit}>
+                <i className="fas fa-edit"></i> Edit Profile
+              </button>
+            )}
+            <button className="button danger-button" onClick={handleLogout}>
+              <i className="fas fa-sign-out-alt"></i> Logout
             </button>
           </div>
-          <div style={profileStyles.userName}>{user.name}</div>
-          <div style={profileStyles.userRole}>Fitness Enthusiast</div>
-        </div>
-
-        <div style={profileStyles.infoSection}>
-          <h3 style={profileStyles.sectionTitle}>Personal Information</h3>
-          <div style={profileStyles.infoGrid}>
-            <div style={profileStyles.info}>
-              <label style={profileStyles.label}>
-                <span style={profileStyles.valueIcon}>👤</span> Full Name
-              </label>
-              <div style={profileStyles.value}>{user.name}</div>
-            </div>
-            <div style={profileStyles.info}>
-              <label style={profileStyles.label}>
-                <span style={profileStyles.valueIcon}>📧</span> Email Address
-              </label>
-              <div style={profileStyles.value}>{user.email}</div>
-            </div>
-            <div style={profileStyles.info}>
-              <label style={profileStyles.label}>
-                <span style={profileStyles.valueIcon}>🆔</span> User ID
-              </label>
-              <div style={profileStyles.value}>{user.id}</div>
-            </div>
-            <div style={profileStyles.info}>
-              <label style={profileStyles.label}>
-                <span style={profileStyles.valueIcon}>📅</span> Member Since
-              </label>
-              <div style={profileStyles.value}>
-                {new Date().toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style={profileStyles.infoSection}>
-          <h3 style={profileStyles.sectionTitle}>Your Statistics</h3>
-          <div style={profileStyles.statsGrid}>
-            {stats.map((stat, index) => (
-              <div key={index} style={profileStyles.statBox}>
-                <div style={profileStyles.statValue}>{stat.value}</div>
-                <div style={profileStyles.statLabel}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={profileStyles.actions}>
-          <Link
-            to="/dashboard"
-            style={{
-              ...profileStyles.button,
-              ...profileStyles.secondaryButton,
-              textDecoration: 'none'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.backgroundColor = '#f8f9fa';
-              e.target.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.backgroundColor = '#ffffff';
-              e.target.style.transform = 'translateY(0)';
-            }}
-          >
-            ← Back to Dashboard
-          </Link>
-          <button
-            style={{
-              ...profileStyles.button,
-              ...profileStyles.primaryButton
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.backgroundColor = '#5568d3';
-              e.target.style.transform = 'translateY(-2px)';
-              e.target.style.boxShadow = '0 6px 20px rgba(102, 126, 234, 0.4)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.backgroundColor = '#667eea';
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = 'none';
-            }}
-          >
-            ✏️ Edit Profile
-          </button>
-          <button
-            style={{
-              ...profileStyles.button,
-              ...profileStyles.dangerButton
-            }}
-            onClick={handleLogout}
-            onMouseEnter={(e) => {
-              e.target.style.backgroundColor = '#ff5252';
-              e.target.style.transform = 'translateY(-2px)';
-              e.target.style.boxShadow = '0 6px 20px rgba(255, 107, 107, 0.4)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.backgroundColor = '#ff6b6b';
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = 'none';
-            }}
-          >
-            🚪 Logout
-          </button>
         </div>
       </div>
-    </div>
+    </ProfileStyled>
   );
 };
 

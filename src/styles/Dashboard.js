@@ -1,241 +1,388 @@
-export const dashboardStyles = {
-  container: {
-    minHeight: '100vh',
-    padding: '2rem',
-    maxWidth: '1400px',
-    margin: '0 auto',
-    transition: 'background-color 0.3s ease, color 0.3s ease'
-  },
-  header: {
-    marginBottom: '2rem'
-  },
-  title: {
-    fontSize: '2.5rem',
-    marginBottom: '0.5rem',
-    color: '#1a1a1a',
-    fontWeight: 'bold'
-  },
-  welcome: {
-    fontSize: '1.1rem',
-    color: '#666',
-    marginBottom: '2rem'
-  },
-  stats: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '1.5rem',
-    marginBottom: '2rem'
-  },
-  statCard: {
-    padding: '2rem',
-    borderRadius: '15px',
-    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-    cursor: 'pointer',
-    position: 'relative',
-    overflow: 'hidden',
-    animation: 'scaleIn 0.5s ease-out',
-    animationFillMode: 'both'
-  },
-  statCardHover: {
-    transform: 'translateY(-8px) scale(1.02)'
-  },
-  statIcon: {
-    fontSize: '2.5rem',
-    marginBottom: '1rem',
-    display: 'block'
-  },
-  statValue: {
-    fontSize: '3rem',
-    fontWeight: 'bold',
-    color: '#667eea',
-    marginBottom: '0.5rem',
-    lineHeight: '1'
-  },
-  statLabel: {
-    fontSize: '1rem',
-    color: '#666',
-    fontWeight: '500',
-    textTransform: 'uppercase',
-    letterSpacing: '0.5px'
-  },
-  statChange: {
-    fontSize: '0.85rem',
-    color: '#51cf66',
-    marginTop: '0.5rem'
-  },
-  contentGrid: {
-    display: 'grid',
-    gridTemplateColumns: '2fr 1fr',
-    gap: '1.5rem',
-    marginBottom: '2rem'
-  },
-  section: {
-    padding: '2rem',
-    borderRadius: '15px',
-    marginBottom: '1.5rem',
-    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-    animation: 'fadeIn 0.6s ease-out',
-    animationFillMode: 'both'
-  },
-  sectionHeader: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '1.5rem',
-    paddingBottom: '1rem',
-    borderBottom: '2px solid #f0f0f0'
-  },
-  sectionTitle: {
-    fontSize: '1.5rem',
-    color: '#1a1a1a',
-    fontWeight: 'bold',
-    margin: 0
-  },
-  sectionText: {
-    color: '#666',
-    lineHeight: '1.8',
-    marginBottom: '1rem'
-  },
-  actionButton: {
-    padding: '0.75rem 1.5rem',
-    fontSize: '0.95rem',
-    backgroundColor: '#667eea',
-    color: '#ffffff',
-    border: 'none',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    fontWeight: '500',
-    display: 'inline-block',
-    textDecoration: 'none'
-  },
-  actionButtonHover: {
-    backgroundColor: '#5568d3',
-    transform: 'translateY(-2px)',
-    boxShadow: '0 4px 12px rgba(102, 126, 234, 0.4)'
-  },
-  quickActions: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
-    gap: '1rem',
-    marginTop: '1rem'
-  },
-  actionCard: {
-    padding: '1.5rem',
-    backgroundColor: '#f8f9fa',
-    borderRadius: '10px',
-    border: '1px solid #e9ecef',
-    transition: 'all 0.3s ease',
-    cursor: 'pointer'
-  },
-  actionCardHover: {
-    backgroundColor: '#e9ecef',
-    transform: 'translateX(5px)'
-  },
-  actionIcon: {
-    fontSize: '1.5rem',
-    marginBottom: '0.5rem'
-  },
-  actionTitle: {
-    fontSize: '1rem',
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: '0.25rem'
-  },
-  actionDesc: {
-    fontSize: '0.85rem',
-    color: '#666'
-  },
-  progressSection: {
-    marginTop: '1rem'
-  },
-  progressBar: {
-    width: '100%',
-    height: '10px',
-    backgroundColor: '#e9ecef',
-    borderRadius: '10px',
-    overflow: 'hidden',
-    marginTop: '0.5rem'
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: '#667eea',
-    borderRadius: '10px',
-    transition: 'width 0.3s ease'
-  },
-  recentActivity: {
-    listStyle: 'none',
-    padding: 0,
-    margin: 0
-  },
-  activityItem: {
-    padding: '1rem',
-    borderBottom: '1px solid #f0f0f0',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem'
-  },
-  activityIcon: {
-    fontSize: '1.5rem',
-    width: '40px',
-    height: '40px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#f0f0f0',
-    borderRadius: '50%'
-  },
-  activityContent: {
-    flex: 1
-  },
-  activityTitle: {
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: '0.25rem'
-  },
-  activityTime: {
-    fontSize: '0.85rem',
-    color: '#999'
-  },
-  '@media (max-width: 968px)': {
-    contentGrid: {
-      gridTemplateColumns: '1fr'
-    },
-    quickActions: {
-      gridTemplateColumns: '1fr'
+import styled from 'styled-components';
+
+export const DashboardStyled = styled.div`
+  .dashboard-container {
+    min-height: 100vh;
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 100px 20px 20px;
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.2rem;
+    color: #64748b;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  }
+
+  .subhead {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+
+  .lead {
+    color: #64748b;
+    font-size: 1rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+
+  .outline-button {
+    padding: 10px 20px;
+    border: 2px solid #e2e8f0;
+    background: transparent;
+    color: #64748b;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .outline-button:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+  }
+
+  .accent-button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  }
+
+  .accent-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-icon {
+    font-size: 2.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2px;
+  }
+
+  .stat-sub {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .card, .card-large {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .section-hint {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  .chart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    height: 200px;
+    gap: 10px;
+  }
+
+  .chart-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .chart-bar {
+    width: 100%;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border-radius: 4px 4px 0 0;
+    min-height: 20px;
+    margin-bottom: 10px;
+  }
+
+  .chart-label {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+
+  .radial-wrap {
+    text-align: center;
+  }
+
+  .radial-outer {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(#3b82f6 0deg 288deg, #e2e8f0 288deg 360deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .radial-inner {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radial-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .radial-text {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+
+  .helper-text {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.5;
+  }
+
+  .goal-list, .schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .goal-item, .schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .goal-item:last-child, .schedule-item:last-child {
+    border-bottom: none;
+  }
+
+  .goal-title, .schedule-title {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 5px;
+  }
+
+  .goal-meta, .schedule-time {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  .goal-tag, .schedule-tag {
+    padding: 4px 12px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .lower-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .trainer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .trainer-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+
+  .trainer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .trainer-name {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 5px;
+  }
+
+  .trainer-role {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  .diet-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+
+  .diet-title {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 5px;
+  }
+
+  .diet-text {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
     }
-  },
-  '@media (max-width: 768px)': {
-    container: {
-      padding: '1rem'
-    },
-    stats: {
-      gridTemplateColumns: '1fr',
-      gap: '1rem'
-    },
-    statCard: {
-      padding: '1.5rem'
-    },
-    title: {
-      fontSize: '2rem'
-    },
-    section: {
-      padding: '1.5rem'
-    },
-    actionCard: {
-      padding: '1rem'
-    }
-  },
-  '@media (max-width: 480px)': {
-    container: {
-      padding: '0.75rem'
-    },
-    stats: {
-      gridTemplateColumns: '1fr'
-    },
-    statValue: {
-      fontSize: '2rem'
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
-};
 
+  @media (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .header-actions {
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: 2rem;
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  @media (max-width: 992px) and (min-width: 769px) {
+    .main-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+`;

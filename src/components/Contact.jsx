@@ -1,15 +1,13 @@
-import { useState } from 'react';
-import { useTheme } from '../context/ThemeContext.jsx';
-import { contactStyles } from '../styles/Contact.js';
+import React, { useState } from 'react';
+import { ContactStyled } from '../styles/Contact.js';
 
 const Contact = () => {
-  const { colors } = useTheme();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    subject: '',
     message: ''
   });
-  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -20,95 +18,105 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In a real app, you would send this to your backend
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitted(false), 3000);
+    alert('Message sent successfully!');
+    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (
-    <div style={contactStyles.container}>
-      <h1 style={contactStyles.title}>Contact Us</h1>
-      <div style={contactStyles.content}>
-        <div style={contactStyles.formContainer}>
-          <h2>Send us a message</h2>
-          {submitted && (
-            <p style={{ color: '#51cf66', marginBottom: '1rem' }}>
-              Thank you! Your message has been sent.
-            </p>
-          )}
-          <form style={contactStyles.form} onSubmit={handleSubmit}>
-            <div style={contactStyles.formGroup}>
-              <label style={contactStyles.label} htmlFor="name">
-                Name
-              </label>
+    <ContactStyled>
+      <div className="contact-container">
+        <div className="hero-section">
+          <h1 className="title">Get In Touch</h1>
+          <p className="subtitle">Ready to start your fitness journey? We're here to help!</p>
+        </div>
+
+        <div className="main-section">
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <h3 className="form-title">Send us a Message</h3>
+
+            <div className="form-row">
               <input
                 type="text"
-                id="name"
                 name="name"
+                placeholder="Your Name"
                 value={formData.name}
                 onChange={handleChange}
+                className="form-input"
                 required
-                style={contactStyles.input}
-                placeholder="Your name"
               />
-            </div>
-            <div style={contactStyles.formGroup}>
-              <label style={contactStyles.label} htmlFor="email">
-                Email
-              </label>
               <input
                 type="email"
-                id="email"
                 name="email"
+                placeholder="Your Email"
                 value={formData.email}
                 onChange={handleChange}
+                className="form-input"
                 required
-                style={contactStyles.input}
-                placeholder="Your email"
               />
             </div>
-            <div style={contactStyles.formGroup}>
-              <label style={contactStyles.label} htmlFor="message">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                style={contactStyles.textarea}
-                placeholder="Your message"
-              />
-            </div>
-            <button type="submit" style={contactStyles.button}>
+
+            <input
+              type="text"
+              name="subject"
+              placeholder="Subject"
+              value={formData.subject}
+              onChange={handleChange}
+              className="form-input full-width"
+              required
+            />
+
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              value={formData.message}
+              onChange={handleChange}
+              className="form-input full-width"
+              rows="1"
+              required
+            />
+
+            <button type="submit" className="submit-btn">
               Send Message
             </button>
           </form>
+          
+          <div className="image-section">
+            <img 
+              src="https://images.squarespace-cdn.com/content/v1/58f96b1f9f7456dd4584dd29/1493057629687-0QEQQFL2NH8U51F4NKP2/Front_opt.jpg?format=2500w" 
+              alt="Our Gym" 
+              className="gym-image"
+            />
+          </div>
         </div>
-        <div style={contactStyles.infoContainer}>
-          <h2>Get in Touch</h2>
-          <div style={contactStyles.infoItem}>
-            <div style={contactStyles.infoLabel}>Address</div>
-            <div style={contactStyles.infoText}>
-              123 Fitness Street<br />
-              Health City, HC 12345
+
+        <div className="contact-grid">
+          <div className="contact-card">
+            <div className="card-icon">
+              <i className="fas fa-map-marker-alt"></i>
             </div>
+            <h3 className="card-title">Visit Us</h3>
+            <p className="card-text">123 Fitness Street<br />Gym City, GC 12345</p>
           </div>
-          <div style={contactStyles.infoItem}>
-            <div style={contactStyles.infoLabel}>Phone</div>
-            <div style={contactStyles.infoText}>(555) 123-4567</div>
-          </div>
-          <div style={contactStyles.infoItem}>
-            <div style={contactStyles.infoLabel}>Email</div>
-            <div style={contactStyles.infoText}>info@gymapp.com</div>
-          </div>
-          <div style={contactStyles.infoItem}>
-            <div style={contactStyles.infoLabel}>Hours</div>
-            <div style={contactStyles.infoText}>
-              Open 24/7<br />
-              Every day of the year
+
+          <div className="contact-card">
+            <div className="card-icon">
+              <i className="fas fa-phone-alt"></i>
             </div>
-        
+            <h3 className="card-title">Call Us</h3>
+            <p className="card-text">+1 (555) 123-4567<br />Mon-Fri: 6AM-10PM</p>
+          </div>
+
+          <div className="contact-card">
+            <div className="card-icon">
+              <i className="fas fa-envelope"></i>
+            </div>
+            <h3 className="card-title">Email Us</h3>
+            <p className="card-text">info@gymapp.com<br />support@gymapp.com</p>
+          </div>
+        </div>
+      </div>
+    </ContactStyled>
+  );
+};
+
+export default Contact;
