@@ -99,8 +99,9 @@ export const HomeStyled = styled.div`
   }
 
   .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
   }
 
   .btn-secondary {
@@ -121,6 +122,7 @@ export const HomeStyled = styled.div`
   .btn-secondary:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px) scale(1.02);
   }
 
   .hero-stats {
@@ -130,6 +132,17 @@ export const HomeStyled = styled.div`
 
   .stat {
     text-align: left;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .stat:hover {
+    transform: translateY(-5px) scale(1.1);
+  }
+
+  .stat:hover .stat-number {
+    color: #60a5fa;
+    text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
   }
 
   .stat-number {
@@ -161,6 +174,12 @@ export const HomeStyled = styled.div`
     object-fit: cover;
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+  }
+
+  .hero-image:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
   }
 
   .floating-card {
@@ -178,6 +197,15 @@ export const HomeStyled = styled.div`
     font-size: 0.95rem;
     border: 1px solid rgba(59, 130, 246, 0.1);
     animation: float 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .floating-card:hover {
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
   }
 
   .floating-card i {
@@ -268,10 +296,30 @@ export const HomeStyled = styled.div`
     border-radius: 10px;
     z-index: 2;
     margin-top: 25px;
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
     transform: translateY(30px);
+    cursor: pointer;
+  }
+
+  .box:hover {
+    transform: translateY(-10px) scale(1.05);
+  }
+
+  .box:hover .box__content {
+    transform: rotateY(5deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .box:hover .circular__parent1,
+  .box:hover .circular__parent2,
+  .box:hover .circular__parent3 {
+    transform: translate(-50%, -50%) scale(1.2) rotate(360deg);
+  }
+
+  .box:hover .circular__parent2 {
+    transform: translate(-50%, 50%) scale(1.2) rotate(360deg);
   }
 
   .box:nth-child(1) {
@@ -303,6 +351,7 @@ export const HomeStyled = styled.div`
     width: 100%;
     height: 300px;
     overflow: visible;
+    transition: all 0.4s ease;
   }
 
   .overlay-content {
@@ -360,6 +409,7 @@ export const HomeStyled = styled.div`
     align-items: center;
     padding: 0.4rem;
     transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
   }
 
   .circular__parent2 {

@@ -29,16 +29,7 @@ const Footer = () => {
             </ul>
           </div>
           
-          <div className="footer-section">
-            <h4 className="section-title">Services</h4>
-            <ul className="footer-links">
-              <li><a href="#">Personal Training</a></li>
-              <li><a href="#">Group Classes</a></li>
-              <li><a href="#">Nutrition Plans</a></li>
-              <li><a href="#">Fitness Tracking</a></li>
-            </ul>
-          </div>
-          
+
           <div className="footer-section">
             <h4 className="section-title">Contact Info</h4>
             <div className="contact-info">
