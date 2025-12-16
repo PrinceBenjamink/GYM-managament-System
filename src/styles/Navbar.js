@@ -153,3 +153,4 @@ export const navbarStyles = {
     transform: 'rotate(-45deg) translateY(-6px)'
   }
 };
+

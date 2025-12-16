@@ -19,13 +19,29 @@ export const UserManagementStyled = styled.div`
   .title {
     font-size: 3.8rem;
     font-weight: 800;
-    color: #51b6ab;
+    color: #ffffff;
     margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .title:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 40px rgba(96, 165, 250, 0.8);
   }
 
   .subtitle {
     font-size: 1.2rem;
-    color: #cbccc6;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.6), 1px 1px 2px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .subtitle:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 0 0 25px rgba(96, 165, 250, 0.6);
   }
 
   .error-message {
@@ -60,11 +76,18 @@ export const UserManagementStyled = styled.div`
     background: white;
     color: #51b6ab;
     outline: none;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+  }
+
+  .search-input:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
   }
 
   .search-input:focus {
-    border-color: #4399c5;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
   }
 
   .filter-select {
@@ -76,11 +99,18 @@ export const UserManagementStyled = styled.div`
     font-weight: 500;
     outline: none;
     cursor: pointer;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+  }
+
+  .filter-select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
   }
 
   .filter-select:focus {
-    border-color: #4399c5;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
   }
 
   .stats {
@@ -101,6 +131,20 @@ export const UserManagementStyled = styled.div`
     padding: 25px;
     text-align: center;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), 0 0 25px rgba(59, 130, 246, 0.3);
+  }
+
+  .stat-card:hover .stat-number {
+    color: #3b82f6;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
   }
 
   .stat-number {
@@ -125,6 +169,13 @@ export const UserManagementStyled = styled.div`
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
     max-width: 1200px;
     margin: 0 auto;
+    transition: all 0.4s ease;
+  }
+
+  .users-table:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.15), 0 0 30px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
   }
 
   .table-header {
@@ -149,7 +200,8 @@ export const UserManagementStyled = styled.div`
   }
 
   .table-row:hover {
-    background: rgba(81, 182, 171, 0.05);
+    background: rgba(59, 130, 246, 0.1);
+    transform: translateX(5px);
   }
 
   .table-row:last-child {
@@ -173,13 +225,20 @@ export const UserManagementStyled = styled.div`
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #51b6ab, #4399c5);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 1.2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .user-avatar:hover {
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
   }
 
   .user-name {
@@ -194,6 +253,13 @@ export const UserManagementStyled = styled.div`
     font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .role-badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   }
 
   .role-badge.user {
@@ -219,6 +285,13 @@ export const UserManagementStyled = styled.div`
     font-size: 0.9rem;
     outline: none;
     cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .role-select:hover {
+    transform: translateY(-2px);
+    border-color: #3b82f6;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
   }
 
   .delete-btn {
@@ -234,8 +307,9 @@ export const UserManagementStyled = styled.div`
   }
 
   .delete-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
   }
 
   .no-users {
@@ -249,6 +323,14 @@ export const UserManagementStyled = styled.div`
     border-radius: 20px;
     max-width: 1200px;
     margin: 0 auto;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .no-users:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
   }
 
   .loading {

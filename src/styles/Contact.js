@@ -18,13 +18,16 @@ export const ContactStyled = styled.div`
   .title {
     font-size: 4rem;
     font-weight: 800;
-    color: white;
+    color: #ffffff;
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .title:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 40px rgba(96, 165, 250, 0.8);
   }
 
   .subtitle {
@@ -50,18 +53,32 @@ export const ContactStyled = styled.div`
     border-radius: 20px;
     padding: 3rem;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+  }
+
+  .contact-form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.6);
   }
 
   .form-title {
     font-size: 2rem;
     font-weight: 800;
-    color: white;
+    color: #ffffff;
     margin-bottom: 2rem;
     text-align: center;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(50px);
     padding: 0.5rem 1rem;
     border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .form-title:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 35px rgba(96, 165, 250, 0.8);
   }
 
   .form-row {
@@ -81,10 +98,16 @@ export const ContactStyled = styled.div`
     background: #f8fafc;
   }
 
+  .form-input:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+  }
+
   .form-input:focus {
     border-color: #3b82f6;
     background: white;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
   }
 
   .full-width {
@@ -99,10 +122,16 @@ export const ContactStyled = styled.div`
     background: #f8fafc;
   }
 
+  .full-width:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+  }
+
   .full-width:focus {
     border-color: #3b82f6;
     background: white;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
   }
 
 
@@ -123,8 +152,9 @@ export const ContactStyled = styled.div`
   }
 
   .submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
   }
 
   .image-section {
@@ -141,7 +171,8 @@ export const ContactStyled = styled.div`
   }
 
   .gym-image:hover {
-    transform: scale(1.02);
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.4);
   }
 
   .contact-grid {
@@ -164,8 +195,9 @@ export const ContactStyled = styled.div`
   }
 
   .contact-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.6);
   }
 
   .card-icon {
@@ -178,6 +210,13 @@ export const ContactStyled = styled.div`
     justify-content: center;
     margin: 0 auto 1.5rem;
     box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .card-icon:hover {
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6), 0 0 20px rgba(96, 165, 250, 0.8);
   }
 
   .card-icon i {
@@ -188,12 +227,19 @@ export const ContactStyled = styled.div`
   .card-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: white;
+    color: #ffffff;
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(50px);
     padding: 0.5rem 1rem;
     border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .card-title:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(59, 130, 246, 1), 0 0 30px rgba(96, 165, 250, 0.8);
   }
 
   .card-text {

@@ -19,12 +19,19 @@ export const ProfileStyled = styled.div`
   .title {
     font-size: 3rem;
     font-weight: 800;
-    color: white;
+    color: #ffffff;
     margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(50px);
     padding: 0.5rem 1rem;
     border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .title:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 40px rgba(96, 165, 250, 0.8);
   }
 
   .subtitle {
@@ -45,6 +52,13 @@ export const ProfileStyled = styled.div`
     border-radius: 20px;
     padding: 3rem;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.6);
   }
 
   .avatar-section {
@@ -64,6 +78,14 @@ export const ProfileStyled = styled.div`
     border-radius: 50%;
     border: 4px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: rgba(59, 130, 246, 0.8);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.5);
   }
 
   .edit-avatar-button {
@@ -82,16 +104,23 @@ export const ProfileStyled = styled.div`
   }
 
   .edit-avatar-button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6), 0 0 15px rgba(96, 165, 250, 0.8);
   }
 
   .user-name {
     font-size: 2rem;
     font-weight: 700;
-    color: white;
+    color: #ffffff;
     margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .user-name:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 35px rgba(96, 165, 250, 0.8);
   }
 
   .user-role {
@@ -108,12 +137,19 @@ export const ProfileStyled = styled.div`
   .section-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: white;
+    color: #ffffff;
     margin-bottom: 1.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(50px);
     padding: 0.5rem 1rem;
     border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .section-title:hover {
+    transform: translateX(10px) scale(1.02);
+    text-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 35px rgba(96, 165, 250, 0.8);
   }
 
   .info-grid {
@@ -128,6 +164,15 @@ export const ProfileStyled = styled.div`
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 12px;
     padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .info:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
   }
 
   .label {
@@ -169,8 +214,15 @@ export const ProfileStyled = styled.div`
   }
 
   .stat-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+
+  .stat-box:hover .stat-value {
+    color: #60a5fa;
+    text-shadow: 0 0 15px rgba(96, 165, 250, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .stat-value {
@@ -217,7 +269,8 @@ export const ProfileStyled = styled.div`
 
   .secondary-button:hover {
     background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
   }
 
   .primary-button {
@@ -227,8 +280,9 @@ export const ProfileStyled = styled.div`
   }
 
   .primary-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
   }
 
   .danger-button {
@@ -238,8 +292,9 @@ export const ProfileStyled = styled.div`
   }
 
   .danger-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(239, 68, 68, 0.6);
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
   }
 
   .loading {

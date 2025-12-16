@@ -19,13 +19,16 @@ export const AboutStyled = styled.div`
   .title {
     font-size: 4rem;
     font-weight: 800;
-    color: white;
+    color: #ffffff;
     margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .title:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 40px rgba(96, 165, 250, 0.8);
   }
 
   .subtitle {
@@ -52,6 +55,15 @@ export const AboutStyled = styled.div`
     border-radius: 20px;
     padding: 3rem;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  .section:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.6);
+    background-color: rgba(30, 41, 59, 0.4);
   }
 
   // .grid {
@@ -78,6 +90,13 @@ export const AboutStyled = styled.div`
     align-items: center;
     justify-content: center;
     box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .icon-wrapper:hover {
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6), 0 0 20px rgba(96, 165, 250, 0.8);
   }
 
   .icon-wrapper i {
@@ -88,12 +107,19 @@ export const AboutStyled = styled.div`
   .section-title {
     font-size: 2.5rem;
     font-weight: 800;
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(100px);
     padding: 0.5rem 1rem;
     border-radius: 12px;
     margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .section-title:hover {
+    transform: translateX(10px) scale(1.02);
+    text-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 35px rgba(96, 165, 250, 0.8);
   }
 
   .section-text {
@@ -121,7 +147,11 @@ export const AboutStyled = styled.div`
   }
 
   .section-image:hover img {
-    transform: scale(1.05);
+    transform: scale(1.1) rotate(2deg);
+  }
+
+  .section-image:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.4);
   }
 
   .stats {
@@ -135,6 +165,17 @@ export const AboutStyled = styled.div`
 
   .stat {
     text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .stat:hover {
+    transform: translateY(-5px) scale(1.1);
+  }
+
+  .stat:hover .stat-number {
+    color: #60a5fa;
+    text-shadow: 0 0 15px rgba(96, 165, 250, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .stat-number {
@@ -165,6 +206,19 @@ export const AboutStyled = styled.div`
     background: rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .feature:hover {
+    transform: translateX(10px) scale(1.05);
+    background: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+  }
+
+  .feature:hover i {
+    transform: scale(1.3);
+    color: #60a5fa;
   }
 
   .feature i {
@@ -196,8 +250,14 @@ export const AboutStyled = styled.div`
   }
 
   .facility:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  .facility:hover i {
+    transform: scale(1.3) rotate(10deg);
+    color: #60a5fa;
   }
 
   .facility i {
