@@ -3,10 +3,7 @@ import styled from 'styled-components';
 export const UserManagementStyled = styled.div`
   .management-container {
     min-height: 100vh;
-    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&h=1080&fit=crop');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     padding: 100px 20px 20px;
     animation: fadeIn 0.5s ease-in;
   }

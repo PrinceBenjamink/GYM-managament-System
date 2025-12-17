@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext.jsx';
+import { toast } from 'react-toastify';
 import { loginUser } from '../services/api.js';
 import { LoginStyled } from '../styles/Login.js';
 
@@ -34,6 +35,7 @@ const Login = () => {
       const response = await loginUser(formData);
       if (response.success) {
         setSuccess(response.message);
+        toast.success('Login successful!');
         // Store user data and token in localStorage
         localStorage.setItem('user', JSON.stringify(response.data));
         localStorage.setItem('token', response.data.token);
@@ -43,9 +45,9 @@ const Login = () => {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Login failed. Please try again.'
-      );
+      const errorMessage = err.response?.data?.message || 'Login failed. Please try again.';
+      setError(errorMessage);
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -56,8 +58,6 @@ const Login = () => {
       <div className="container">
         <div className="form-container">
           <h2 className="title">Welcome Back</h2>
-          {error && <p className="error">{error}</p>}
-          {success && <p className="success">{success}</p>}
           <form className="form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label className="label" htmlFor="email">

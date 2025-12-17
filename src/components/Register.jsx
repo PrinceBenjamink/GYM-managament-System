@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext.jsx';
+import { toast } from 'react-toastify';
 import { registerUser } from '../services/api.js';
 import { RegisterStyled } from '../styles/Register.js';
 
@@ -37,16 +38,16 @@ const Register = () => {
       
       if (response.success) {
         setSuccess(response.message);
+        toast.success('Registration successful!');
         localStorage.setItem('user', JSON.stringify(response.data));
         localStorage.setItem('token', response.data.token);
         window.dispatchEvent(new Event('userUpdate'));
-        // Navigate immediately after successful registration
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Registration failed. Please try again.'
-      );
+      const errorMessage = err.response?.data?.message || 'Registration failed. Please try again.';
+      setError(errorMessage);
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -57,8 +58,6 @@ const Register = () => {
       <div className="container">
         <div className="form-container">
             <h2 className="title">Create Account</h2>
-            {error && <p className="error">{error}</p>}
-            {success && <p className="success">{success}</p>}
             <form className="form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label className="label" htmlFor="name">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { RegisterStyled } from '../styles/Register.js';
 
 const AdminRegister = () => {
@@ -29,18 +30,30 @@ const AdminRegister = () => {
     setLoading(true);
 
     try {
-      // Mock registration - replace with actual API call
-      setSuccess('Admin account created successfully!');
-      localStorage.setItem('user', JSON.stringify({
-        ...formData,
-        role: 'admin',
-        id: Date.now()
-      }));
-      setTimeout(() => {
+      const response = await fetch('http://localhost:5000/api/admin/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setSuccess(data.message);
+        toast.success('Admin account created successfully!');
+        localStorage.setItem('user', JSON.stringify(data.data));
+        window.dispatchEvent(new Event('userUpdate'));
         navigate('/dashboard');
-      }, 2000);
+      } else {
+        toast.error(data.message);
+        setError(data.message);
+      }
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      const errorMessage = 'Registration failed. Please try again.';
+      toast.error(errorMessage);
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -51,8 +64,6 @@ const AdminRegister = () => {
       <div className="container">
         <div className="form-container">
           <h2 className="title">Admin Registration</h2>
-          {error && <p className="error">{error}</p>}
-          {success && <p className="success">{success}</p>}
           <form className="form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label className="label" htmlFor="name">Full Name</label>

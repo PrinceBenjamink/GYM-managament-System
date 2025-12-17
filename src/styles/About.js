@@ -75,6 +75,10 @@ export const AboutStyled = styled.div`
     grid-template-columns: 1fr 1fr;
   }
 
+  .section.team .section-image {
+    order: -1;
+  }
+
   .section-content {
     display: flex;
     flex-direction: column;
@@ -304,6 +308,10 @@ export const AboutStyled = styled.div`
       gap: 2rem;
       padding: 2rem;
       margin-bottom: 3rem;
+    }
+
+    .section.team {
+      grid-template-columns: 1fr;
     }
 
     .section.team .section-image {

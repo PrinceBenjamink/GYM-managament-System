@@ -158,6 +158,12 @@ export const ProfileStyled = styled.div`
     gap: 1.5rem;
   }
 
+  @media (max-width: 650px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .info {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
@@ -201,6 +207,12 @@ export const ProfileStyled = styled.div`
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
+  }
+
+  @media (max-width: 650px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .stat-box {
@@ -322,36 +334,340 @@ export const ProfileStyled = styled.div`
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     .container {
-      padding: 1rem;
+      padding: 1.5rem;
     }
 
     .profile-card {
-      padding: 2rem;
+      max-width: 700px;
+      padding: 2.5rem;
     }
 
     .title {
-      font-size: 2.5rem;
+      font-size: 2.8rem;
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0.8rem;
+      background-attachment: scroll;
+    }
+
+    .profile-card {
+      padding: 1.2rem;
+      margin: 0;
+      border-radius: 15px;
+      max-width: 100%;
+    }
+
+    .title {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .avatar-section {
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+    }
+
+    .edit-avatar-button {
+      width: 30px;
+      height: 30px;
+    }
+
+    .user-name {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .user-role {
+      font-size: 1rem;
+    }
+
+    .info-section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
     }
 
     .info-grid {
       grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .info {
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .label {
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .value {
+      font-size: 1rem;
+      word-break: break-word;
     }
 
     .stats-grid {
       grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .stat-box {
+      padding: 1.2rem 1rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
     }
 
     .actions {
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
     }
 
     .button {
       width: 100%;
-      max-width: 280px;
       justify-content: center;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.9rem;
+      border-radius: 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 0.3rem;
+      min-height: 100vh;
+    }
+
+    .header {
+      margin-bottom: 1.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .profile-card {
+      padding: 0.8rem;
+      margin: 0;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .title {
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+    }
+
+    .avatar-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+    }
+
+    .edit-avatar-button {
+      width: 24px;
+      height: 24px;
+      font-size: 0.7rem;
+    }
+
+    .user-name {
+      font-size: 1.2rem;
+    }
+
+    .user-role {
+      font-size: 0.9rem;
+    }
+
+    .info-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .info {
+      padding: 0.7rem;
+      border-radius: 8px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .value {
+      font-size: 0.9rem;
+      word-break: break-all;
+      line-height: 1.3;
+    }
+
+    .stat-box {
+      padding: 1rem 0.8rem;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+    }
+
+    .actions {
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .button {
+      padding: 0.8rem 1rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .container {
+      padding: 0.2rem;
+    }
+
+    .profile-card {
+      padding: 0.6rem;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 1.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+    }
+
+    .edit-avatar-button {
+      width: 20px;
+      height: 20px;
+      font-size: 0.6rem;
+    }
+
+    .user-name {
+      font-size: 1.1rem;
+    }
+
+    .user-role {
+      font-size: 0.8rem;
+    }
+
+    .section-title {
+      font-size: 1rem;
+    }
+
+    .info {
+      padding: 0.6rem;
+    }
+
+    .label {
+      font-size: 0.7rem;
+    }
+
+    .value {
+      font-size: 0.85rem;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+    }
+
+    .button {
+      padding: 0.7rem 0.8rem;
+      font-size: 0.75rem;
+      min-height: 40px;
+    }
+  }
+
+  @media (max-width: 320px) {
+    .container {
+      padding: 0.1rem;
+    }
+
+    .profile-card {
+      padding: 0.5rem;
+    }
+
+    .title {
+      font-size: 1.2rem;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+    }
+
+    .user-name {
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+    }
+
+    .info {
+      padding: 0.5rem;
+    }
+
+    .button {
+      padding: 0.6rem;
+      font-size: 0.7rem;
     }
   }
 `;

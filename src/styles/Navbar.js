@@ -35,7 +35,7 @@ export const NavbarStyled = styled.nav`
   .nav-link {
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     font-weight: 500;
     padding: 0.5rem 1rem;
     border: 1px solid transparent;
