@@ -21,7 +21,7 @@ export const RegisterStyled = styled.div`
     border-radius: 20px;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
     width: 100%;
-    max-width: 420px;
+    max-width: 480px;
   }
 
   .title {

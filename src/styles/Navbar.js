@@ -23,6 +23,11 @@ export const NavbarStyled = styled.nav`
     font-family: 'Courier New', monospace;
   }
 
+  .logo span {
+    color: #3b82f6 !important;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+
   .nav-links {
     display: flex;
     gap: 2rem;
@@ -35,7 +40,7 @@ export const NavbarStyled = styled.nav`
   .nav-link {
     color: #ffffff;
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     font-weight: 500;
     padding: 0.5rem 1rem;
     border: 1px solid transparent;
@@ -94,7 +99,7 @@ export const NavbarStyled = styled.nav`
     transform: rotate(-45deg) translateY(-6px);
   }
 
-  @media (max-width: 1170px) {
+  @media (max-width: 1438px) {
     padding: 0.8rem 1rem;
 
     .mobile-menu-button {

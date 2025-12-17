@@ -1,24 +1,41 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { getPlans, createPlan, updatePlan, deletePlan } from '../services/planApi.js';
+import { PlansStyled } from '../styles/Plans.js';
+import api from '../services/api.js';
 
 const Plans = () => {
   const { colors } = useTheme();
   const user = JSON.parse(localStorage.getItem('user') || 'null');
   const [editingPlan, setEditingPlan] = useState(null);
-  const [plans, setPlans] = useState(() => {
-    const saved = localStorage.getItem('gymPlans');
-    return saved ? JSON.parse(saved) : null;
-  });
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newPlan, setNewPlan] = useState({ name: '', price: '', features: [''] });
   
+  useEffect(() => {
+    fetchPlans();
+  }, []);
+
+  const fetchPlans = async () => {
+    try {
+      setLoading(true);
+      const data = await getPlans();
+      setPlans(data);
+    } catch (error) {
+      toast.error('Failed to load plans');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const getRoleContent = () => {
     if (!user) {
       return {
         title: 'Membership Plans',
-        description: 'Choose the perfect plan for your fitness journey',
-        plans: getPublicPlans()
+        description: 'Choose the perfect plan for your fitness journey'
       };
     }
     
@@ -26,54 +43,64 @@ const Plans = () => {
       case 'admin':
         return {
           title: 'Manage Plans',
-          description: 'Create and manage all membership plans',
-          plans: getAdminPlans()
+          description: 'Create and manage all membership plans'
         };
       case 'trainer':
         return {
           title: 'Training Plans',
-          description: 'Manage your training programs and client plans',
-          plans: trainerPlans
+          description: 'Manage your training programs and client plans'
         };
       case 'member':
       default:
         return {
           title: 'Your Plans',
-          description: 'View your current membership and available upgrades',
-          plans: memberPlans
+          description: 'View your current membership and available upgrades'
         };
     }
   };
   
   const content = getRoleContent();
-  const currentPlans = plans || content.plans;
 
   const handleEdit = (planId) => {
-    const plan = currentPlans.find(p => p.id === planId);
+    const plan = plans.find(p => p._id === planId);
     setEditingPlan({ ...plan });
   };
 
-  const handleSave = () => {
-    const updatedPlans = plans ? plans.map(p => p.id === editingPlan.id ? editingPlan : p) : content.plans.map(p => p.id === editingPlan.id ? editingPlan : p);
-    setPlans(updatedPlans);
-    localStorage.setItem('gymPlans', JSON.stringify(updatedPlans));
-    setEditingPlan(null);
+  const handleSave = async () => {
+    try {
+      await updatePlan(editingPlan._id, {
+        name: editingPlan.name,
+        price: editingPlan.price,
+        features: editingPlan.features
+      });
+      toast.success('Plan updated successfully');
+      fetchPlans();
+      setEditingPlan(null);
+    } catch (error) {
+      toast.error('Failed to update plan');
+    }
   };
 
-  const handleDelete = (planId) => {
-    const updatedPlans = (plans || content.plans).filter(p => p.id !== planId);
-    setPlans(updatedPlans);
-    localStorage.setItem('gymPlans', JSON.stringify(updatedPlans));
+  const handleDelete = async (planId) => {
+    try {
+      await deletePlan(planId);
+      toast.success('Plan deleted successfully');
+      fetchPlans();
+    } catch (error) {
+      toast.error('Failed to delete plan');
+    }
   };
 
-  const handleAddPlan = () => {
-    const id = Math.max(...currentPlans.map(p => p.id)) + 1;
-    const planToAdd = { ...newPlan, id, action: 'Edit Plan' };
-    const updatedPlans = [...currentPlans, planToAdd];
-    setPlans(updatedPlans);
-    localStorage.setItem('gymPlans', JSON.stringify(updatedPlans));
-    setNewPlan({ name: '', price: '', features: [''] });
-    setShowAddForm(false);
+  const handleAddPlan = async () => {
+    try {
+      await createPlan(newPlan);
+      toast.success('Plan created successfully');
+      fetchPlans();
+      setNewPlan({ name: '', price: '', features: [''] });
+      setShowAddForm(false);
+    } catch (error) {
+      toast.error('Failed to create plan');
+    }
   };
 
   const addFeature = () => {
@@ -81,6 +108,26 @@ const Plans = () => {
       setEditingPlan({ ...editingPlan, features: [...editingPlan.features, ''] });
     } else {
       setNewPlan({ ...newPlan, features: [...newPlan.features, ''] });
+    }
+  };
+
+  const handleSelectPlan = async (planId) => {
+    if (!user) {
+      toast.error('Please login to select a plan');
+      return;
+    }
+    
+    try {
+      const response = await api.put(`/users/${user.id}/plan`, { planId });
+      if (response.data.success) {
+        toast.success('Plan selected successfully!');
+        // Update user data in localStorage
+        const updatedUser = { ...user, membershipPlan: response.data.data.membershipPlan };
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+        window.dispatchEvent(new Event('userUpdate'));
+      }
+    } catch (error) {
+      toast.error('Failed to select plan');
     }
   };
 
@@ -93,156 +140,95 @@ const Plans = () => {
   };
   
   return (
-    <div style={{ padding: '32px', color: colors.text, maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '8px' }}>{content.title}</h1>
-      <p style={{ fontSize: '1.1rem', marginBottom: '32px', opacity: 0.8 }}>{content.description}</p>
+    <PlansStyled colors={colors}>
+      <div className="container">
+        <div className="header">
+          <h1 className="title">{content.title}</h1>
+          <p className="description">{content.description}</p>
+        </div>
       
       {user?.role === 'admin' && (
         <button
           onClick={() => setShowAddForm(true)}
-          style={{
-            padding: '12px 24px',
-            backgroundColor: colors.primary,
-            color: 'white',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            marginBottom: '24px'
-          }}
+          className="add-button"
         >
           + Add New Plan
         </button>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-        {currentPlans.map((plan, index) => (
-          <div key={plan.id || index} style={{
-            backgroundColor: colors.surface,
-            border: `1px solid ${colors.border}`,
-            borderRadius: '12px',
-            padding: '24px',
-            boxShadow: `0 4px 12px ${colors.shadow}`
-          }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{plan.name}</h3>
-            <p style={{ fontSize: '2rem', fontWeight: 'bold', color: colors.primary, marginBottom: '16px' }}>
-              {plan.price}
-            </p>
-            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '24px' }}>
-              {plan.features.map((feature, i) => (
-                <li key={i} style={{ padding: '8px 0', borderBottom: `1px solid ${colors.border}` }}>
-                  ✓ {feature}
-                </li>
-              ))}
-            </ul>
-            {user?.role === 'admin' ? (
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button
-                  onClick={() => handleEdit(plan.id)}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    backgroundColor: colors.primary,
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '8px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => handleDelete(plan.id)}
-                  style={{
-                    padding: '12px',
-                    backgroundColor: '#EF4444',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '8px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
-            ) : (
-              <Link
-                to={user ? "/payments" : "/login"}
-                style={{
-                  width: '100%',
-                  padding: '12px',
-                  backgroundColor: colors.primary,
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '8px',
-                  fontSize: '1rem',
-                  cursor: 'pointer',
-                  textDecoration: 'none',
-                  display: 'block',
-                  textAlign: 'center'
-                }}
-              >
-                {user ? "Make Payment" : "Join Now"}
-              </Link>
-            )}
-          </div>
-        ))}
-      </div>
+      {loading ? (
+        <div className="loading">Loading plans...</div>
+      ) : (
+        <div className="plans-grid">
+          {plans.map((plan, index) => (
+            <div key={plan._id || index} className="plan-card">
+              <h3 className="plan-name">{plan.name}</h3>
+              <p className="plan-price">{plan.price}</p>
+              <ul className="features-list">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="feature-item">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              {user?.role === 'admin' ? (
+                <div className="action-buttons">
+                  <button
+                    onClick={() => handleEdit(plan._id)}
+                    className="edit-button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(plan._id)}
+                    className="delete-button"
+                  >
+                    Delete
+                  </button>
+                </div>
+              ) : (
+                user ? (
+                  <button
+                    onClick={() => handleSelectPlan(plan._id)}
+                    className="join-button"
+                  >
+                    Select Plan
+                  </button>
+                ) : (
+                  <Link
+                    to="/login"
+                    className="join-button"
+                  >
+                    Join Now
+                  </Link>
+                )
+              )}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Edit Plan Modal */}
       {editingPlan && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: colors.surface,
-            padding: '32px',
-            borderRadius: '12px',
-            width: '500px',
-            maxHeight: '80vh',
-            overflow: 'auto'
-          }}>
-            <h3 style={{ marginBottom: '20px' }}>Edit Plan</h3>
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h3 className="modal-title">Edit Plan</h3>
             <input
               value={editingPlan.name}
               onChange={(e) => setEditingPlan({ ...editingPlan, name: e.target.value })}
               placeholder="Plan Name"
-              style={{
-                width: '100%',
-                padding: '12px',
-                marginBottom: '16px',
-                border: `1px solid ${colors.border}`,
-                borderRadius: '8px',
-                backgroundColor: colors.background,
-                color: colors.text
-              }}
+              className="form-input"
             />
             <input
               value={editingPlan.price}
               onChange={(e) => setEditingPlan({ ...editingPlan, price: e.target.value })}
               placeholder="Price"
-              style={{
-                width: '100%',
-                padding: '12px',
-                marginBottom: '16px',
-                border: `1px solid ${colors.border}`,
-                borderRadius: '8px',
-                backgroundColor: colors.background,
-                color: colors.text
-              }}
+              className="form-input"
             />
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', marginBottom: '8px' }}>Features:</label>
+            <div className="features-section">
+              <label className="features-label">Features:</label>
               {editingPlan.features.map((feature, i) => (
-                <div key={i} style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+                <div key={i} className="feature-input-group">
                   <input
                     value={feature}
                     onChange={(e) => {
@@ -250,25 +236,11 @@ const Plans = () => {
                       newFeatures[i] = e.target.value;
                       setEditingPlan({ ...editingPlan, features: newFeatures });
                     }}
-                    style={{
-                      flex: 1,
-                      padding: '8px',
-                      border: `1px solid ${colors.border}`,
-                      borderRadius: '4px',
-                      backgroundColor: colors.background,
-                      color: colors.text
-                    }}
+                    className="feature-input"
                   />
                   <button
                     onClick={() => removeFeature(i)}
-                    style={{
-                      padding: '8px',
-                      backgroundColor: '#EF4444',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '4px',
-                      cursor: 'pointer'
-                    }}
+                    className="remove-feature-button"
                   >
                     Remove
                   </button>
@@ -276,44 +248,21 @@ const Plans = () => {
               ))}
               <button
                 onClick={addFeature}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: colors.primary,
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer'
-                }}
+                className="add-feature-button"
               >
                 Add Feature
               </button>
             </div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div className="modal-buttons">
               <button
                 onClick={handleSave}
-                style={{
-                  flex: 1,
-                  padding: '12px',
-                  backgroundColor: '#10B981',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '8px',
-                  cursor: 'pointer'
-                }}
+                className="save-button"
               >
                 Save
               </button>
               <button
                 onClick={() => setEditingPlan(null)}
-                style={{
-                  flex: 1,
-                  padding: '12px',
-                  backgroundColor: '#6B7280',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '8px',
-                  cursor: 'pointer'
-                }}
+                className="cancel-button"
               >
                 Cancel
               </button>
@@ -324,59 +273,25 @@ const Plans = () => {
 
       {/* Add Plan Modal */}
       {showAddForm && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: colors.surface,
-            padding: '32px',
-            borderRadius: '12px',
-            width: '500px',
-            maxHeight: '80vh',
-            overflow: 'auto'
-          }}>
-            <h3 style={{ marginBottom: '20px' }}>Add New Plan</h3>
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h3 className="modal-title">Add New Plan</h3>
             <input
               value={newPlan.name}
               onChange={(e) => setNewPlan({ ...newPlan, name: e.target.value })}
               placeholder="Plan Name"
-              style={{
-                width: '100%',
-                padding: '12px',
-                marginBottom: '16px',
-                border: `1px solid ${colors.border}`,
-                borderRadius: '8px',
-                backgroundColor: colors.background,
-                color: colors.text
-              }}
+              className="form-input"
             />
             <input
               value={newPlan.price}
               onChange={(e) => setNewPlan({ ...newPlan, price: e.target.value })}
               placeholder="Price (e.g., $29/month)"
-              style={{
-                width: '100%',
-                padding: '12px',
-                marginBottom: '16px',
-                border: `1px solid ${colors.border}`,
-                borderRadius: '8px',
-                backgroundColor: colors.background,
-                color: colors.text
-              }}
+              className="form-input"
             />
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', marginBottom: '8px' }}>Features:</label>
+            <div className="features-section">
+              <label className="features-label">Features:</label>
               {newPlan.features.map((feature, i) => (
-                <div key={i} style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+                <div key={i} className="feature-input-group">
                   <input
                     value={feature}
                     onChange={(e) => {
@@ -385,25 +300,11 @@ const Plans = () => {
                       setNewPlan({ ...newPlan, features: newFeatures });
                     }}
                     placeholder="Feature description"
-                    style={{
-                      flex: 1,
-                      padding: '8px',
-                      border: `1px solid ${colors.border}`,
-                      borderRadius: '4px',
-                      backgroundColor: colors.background,
-                      color: colors.text
-                    }}
+                    className="feature-input"
                   />
                   <button
                     onClick={() => removeFeature(i)}
-                    style={{
-                      padding: '8px',
-                      backgroundColor: '#EF4444',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '4px',
-                      cursor: 'pointer'
-                    }}
+                    className="remove-feature-button"
                   >
                     Remove
                   </button>
@@ -411,30 +312,15 @@ const Plans = () => {
               ))}
               <button
                 onClick={addFeature}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: colors.primary,
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: 'pointer'
-                }}
+                className="add-feature-button"
               >
                 Add Feature
               </button>
             </div>
-            <div style={{ display: 'flex', gap: '12px' }}>
+            <div className="modal-buttons">
               <button
                 onClick={handleAddPlan}
-                style={{
-                  flex: 1,
-                  padding: '12px',
-                  backgroundColor: '#10B981',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '8px',
-                  cursor: 'pointer'
-                }}
+                className="save-button"
               >
                 Add Plan
               </button>
@@ -443,15 +329,7 @@ const Plans = () => {
                   setShowAddForm(false);
                   setNewPlan({ name: '', price: '', features: [''] });
                 }}
-                style={{
-                  flex: 1,
-                  padding: '12px',
-                  backgroundColor: '#6B7280',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '8px',
-                  cursor: 'pointer'
-                }}
+                className="cancel-button"
               >
                 Cancel
               </button>
@@ -459,96 +337,9 @@ const Plans = () => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </PlansStyled>
   );
-};
-
-const getPublicPlans = () => {
-  const saved = localStorage.getItem('gymPlans');
-  return saved ? JSON.parse(saved) : [
-    {
-      name: 'Basic',
-      price: '$19/month',
-      features: ['Gym floor access', 'Locker room', 'Free Wi-Fi'],
-      action: 'Join Now',
-      id: 1
-    },
-    {
-      name: 'Pro',
-      price: '$39/month',
-      features: ['Everything in Basic', 'All classes included', 'Sauna & spa access'],
-      action: 'Join Now',
-      id: 2
-    },
-    {
-      name: 'Elite',
-      price: '$69/month',
-      features: ['Personal trainer 2x/week', 'Priority support', 'Advanced analytics'],
-      action: 'Join Now',
-      id: 3
-    }
-  ];
-};
-
-const memberPlans = [
-  {
-    name: 'Current Plan: Pro',
-    price: '$39/month',
-    features: ['Active until Dec 2024', 'All classes included', 'Sauna & spa access'],
-    action: 'Manage Plan',
-    id: 1
-  },
-  {
-    name: 'Upgrade to Elite',
-    price: '$69/month',
-    features: ['Personal trainer 2x/week', 'Priority support', 'Advanced analytics'],
-    action: 'Upgrade Now',
-    id: 2
-  }
-];
-
-const trainerPlans = [
-  {
-    name: 'Personal Training',
-    price: '$80/session',
-    features: ['1-on-1 training', 'Customized workout', 'Progress tracking'],
-    action: 'Manage Sessions',
-    id: 1
-  },
-  {
-    name: 'Group Training',
-    price: '$30/session',
-    features: ['Small group (4-6 people)', 'Specialized programs', 'Team building'],
-    action: 'Schedule Class',
-    id: 2
-  }
-];
-
-const getAdminPlans = () => {
-  const saved = localStorage.getItem('gymPlans');
-  return saved ? JSON.parse(saved) : [
-    {
-      name: 'Basic Plan',
-      price: '$19/month',
-      features: ['156 active members', 'Basic gym access', 'Standard support'],
-      action: 'Edit Plan',
-      id: 1
-    },
-    {
-      name: 'Pro Plan',
-      price: '$39/month',
-      features: ['89 active members', 'All classes included', 'Premium features'],
-      action: 'Edit Plan',
-      id: 2
-    },
-    {
-      name: 'Elite Plan',
-      price: '$69/month',
-      features: ['34 active members', 'Personal training', 'VIP support'],
-      action: 'Edit Plan',
-      id: 3
-    }
-  ];
 };
 
 export default Plans;

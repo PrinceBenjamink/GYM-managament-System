@@ -45,7 +45,7 @@ const AdminRegister = () => {
         toast.success('Admin account created successfully!');
         localStorage.setItem('user', JSON.stringify(data.data));
         window.dispatchEvent(new Event('userUpdate'));
-        navigate('/dashboard');
+        navigate('/');
       } else {
         toast.error(data.message);
         setError(data.message);

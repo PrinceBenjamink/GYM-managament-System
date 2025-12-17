@@ -41,8 +41,8 @@ const Login = () => {
         localStorage.setItem('token', response.data.token);
         // Dispatch custom event to update Navbar
         window.dispatchEvent(new Event('userUpdate'));
-        // Redirect to dashboard immediately
-        navigate('/dashboard');
+        // Redirect to home page immediately
+        navigate('/');
       }
     } catch (err) {
       const errorMessage = err.response?.data?.message || 'Login failed. Please try again.';

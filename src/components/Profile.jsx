@@ -79,11 +79,7 @@ const Profile = () => {
     );
   }
 
-  const stats = [
-    { value: '0', label: 'Workouts' },
-    { value: '0', label: 'Goals' },
-    { value: '0', label: 'Streak' }
-  ];
+
 
   return (
     <ProfileStyled>
@@ -180,17 +176,34 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="info-section">
-            <h3 className="section-title">Fitness Statistics</h3>
-            <div className="stats-grid">
-              {stats.map((stat, index) => (
-                <div key={index} className="stat-box">
-                  <div className="stat-value">{stat.value}</div>
-                  <div className="stat-label">{stat.label}</div>
+          {user.membershipPlan && (
+            <div className="info-section">
+              <h3 className="section-title">Membership Plan</h3>
+              <div style={{ background: '#f0f9ff', padding: '20px', borderRadius: '12px', border: '2px solid #3b82f6' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1e293b', marginBottom: '10px' }}>
+                  {user.membershipPlan.name}
                 </div>
-              ))}
+                <div style={{ fontSize: '1.2rem', fontWeight: '600', color: '#3b82f6', marginBottom: '15px' }}>
+                  {user.membershipPlan.price}
+                </div>
+                <div style={{ color: '#64748b' }}>
+                  <strong>Features:</strong>
+                  <ul style={{ marginTop: '10px', paddingLeft: '20px' }}>
+                    {user.membershipPlan.features.map((feature, index) => (
+                      <li key={index} style={{ marginBottom: '5px' }}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+                {user.planStartDate && (
+                  <div style={{ marginTop: '15px', color: '#64748b', fontSize: '0.9rem' }}>
+                    <strong>Active since:</strong> {new Date(user.planStartDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
+
+
 
           <div className="actions">
             <Link to="/dashboard" className="button secondary-button">

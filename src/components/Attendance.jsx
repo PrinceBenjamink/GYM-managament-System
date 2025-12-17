@@ -31,18 +31,16 @@ const Attendance = () => {
       }
       
       const user = JSON.parse(userData);
-      const response = await fetch('http://localhost:5000/api/users', {
+      const response = await api.get('/users', {
         headers: {
           'Authorization': `Bearer ${user.token}`
         }
       });
       
-      const data = await response.json();
-      
-      if (data.success) {
-        setUsers(data.data);
+      if (response.data.success) {
+        setUsers(response.data.data);
         // Initialize attendance data with all users
-        const attendanceRecords = data.data.map(user => ({
+        const attendanceRecords = response.data.data.map(user => ({
           id: user._id,
           userName: user.name,
           userId: user._id,
@@ -52,7 +50,7 @@ const Attendance = () => {
         }));
         setAttendanceData(attendanceRecords);
       } else {
-        setError(data.message);
+        setError(response.data.message);
       }
     } catch (error) {
       setError('Failed to fetch users');
@@ -70,18 +68,19 @@ const Attendance = () => {
       }
       
       const user = JSON.parse(userData);
-      const response = await fetch(`http://localhost:5000/api/attendance?date=${selectedDate}`, {
+      const response = await api.get(`/attendance?date=${selectedDate}`, {
         headers: {
           'Authorization': `Bearer ${user.token}`
         }
       });
       
-      const data = await response.json();
-      
       // Create attendance records for all users
       const attendanceRecords = users.map(user => {
-        const attendanceRecord = data.success && data.data ? 
-          data.data.find(att => att.userId._id === user._id || att.userId === user._id) : null;
+        const attendanceRecord = response.data.success && response.data.data ? 
+          response.data.data.find(att => 
+            att.userId && 
+            (att.userId._id === user._id || att.userId === user._id)
+          ) : null;
         
         return {
           id: user._id,
@@ -101,6 +100,7 @@ const Attendance = () => {
     } catch (error) {
       setError('Failed to fetch attendance data');
       setLoading(false);
+      console.error('Error fetching attendance:', error);
     }
   };
 
@@ -109,25 +109,20 @@ const Attendance = () => {
       const userData = localStorage.getItem('user');
       const user = JSON.parse(userData);
       
-      const response = await fetch('http://localhost:5000/api/attendance/checkin', {
-        method: 'POST',
+      const response = await api.post('/attendance/checkin', {
+        userId,
+        date: selectedDate,
+        checkInTime: new Date().toISOString()
+      }, {
         headers: {
-          'Content-Type': 'application/json',
           'Authorization': `Bearer ${user.token}`
-        },
-        body: JSON.stringify({
-          userId,
-          date: selectedDate,
-          checkInTime: new Date().toISOString()
-        })
+        }
       });
       
-      const data = await response.json();
-      
-      if (data.success) {
+      if (response.data.success) {
         fetchAttendance();
       } else {
-        setError(data.message);
+        setError(response.data.message);
       }
     } catch (error) {
       setError('Failed to check in');
@@ -140,25 +135,20 @@ const Attendance = () => {
       const userData = localStorage.getItem('user');
       const user = JSON.parse(userData);
       
-      const response = await fetch('http://localhost:5000/api/attendance/checkout', {
-        method: 'POST',
+      const response = await api.post('/attendance/checkout', {
+        userId,
+        date: selectedDate,
+        checkOutTime: new Date().toISOString()
+      }, {
         headers: {
-          'Content-Type': 'application/json',
           'Authorization': `Bearer ${user.token}`
-        },
-        body: JSON.stringify({
-          userId,
-          date: selectedDate,
-          checkOutTime: new Date().toISOString()
-        })
+        }
       });
       
-      const data = await response.json();
-      
-      if (data.success) {
+      if (response.data.success) {
         fetchAttendance();
       } else {
-        setError(data.message);
+        setError(response.data.message);
       }
     } catch (error) {
       setError('Failed to check out');
@@ -175,27 +165,22 @@ const Attendance = () => {
       
       const checkInDateTime = new Date(`${selectedDate}T${newCheckIn.checkInTime}:00`);
       
-      const response = await fetch('http://localhost:5000/api/attendance/checkin', {
-        method: 'POST',
+      const response = await api.post('/attendance/checkin', {
+        userId: newCheckIn.userId,
+        date: selectedDate,
+        checkInTime: checkInDateTime.toISOString()
+      }, {
         headers: {
-          'Content-Type': 'application/json',
           'Authorization': `Bearer ${user.token}`
-        },
-        body: JSON.stringify({
-          userId: newCheckIn.userId,
-          date: selectedDate,
-          checkInTime: checkInDateTime.toISOString()
-        })
+        }
       });
       
-      const data = await response.json();
-      
-      if (data.success) {
+      if (response.data.success) {
         fetchAttendance();
         setNewCheckIn({ userId: '', userName: '', checkInTime: '' });
         setShowCheckInForm(false);
       } else {
-        setError(data.message);
+        setError(response.data.message);
       }
     } catch (error) {
       setError('Failed to add manual check-in');
@@ -324,7 +309,6 @@ const Attendance = () => {
           <div className="header-cell">Check-In</div>
           <div className="header-cell">Check-Out</div>
           <div className="header-cell">Status</div>
-          <div className="header-cell">Actions</div>
         </div>
 
         {filteredData.map(record => (
@@ -365,11 +349,7 @@ const Attendance = () => {
                 {record.status}
               </span>
             </div>
-            <div className="cell actions-cell">
-              <button className="button small danger">
-                Remove
-              </button>
-            </div>
+
           </div>
         ))}
       </div>

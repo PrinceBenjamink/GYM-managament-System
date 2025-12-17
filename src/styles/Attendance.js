@@ -249,7 +249,7 @@ export const AttendanceStyled = styled.div`
 
   .table-header {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: white;
     font-weight: 600;
@@ -262,7 +262,7 @@ export const AttendanceStyled = styled.div`
 
   .table-row {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     padding: 20px;
     border-bottom: 1px solid #e2e8f0;
     transition: all 0.3s ease;
@@ -398,7 +398,7 @@ export const AttendanceStyled = styled.div`
 
     .table-header,
     .table-row {
-      grid-template-columns: 1.5fr 1fr 1fr 0.8fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
       gap: 8px;
     }
   }

@@ -16,29 +16,26 @@ export const UserManagementStyled = styled.div`
   .title {
     font-size: 3.8rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #1e293b;
     margin-bottom: 10px;
-    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.5);
     transition: all 0.3s ease;
     cursor: pointer;
   }
 
   .title:hover {
-    transform: scale(1.05);
-    text-shadow: 0 0 30px rgba(59, 130, 246, 1), 0 0 40px rgba(96, 165, 250, 0.8);
+    transform: scale(1.02);
+    color: #3b82f6;
   }
 
   .subtitle {
     font-size: 1.2rem;
-    color: #ffffff;
-    text-shadow: 0 0 10px rgba(59, 130, 246, 0.6), 1px 1px 2px rgba(0, 0, 0, 0.3);
+    color: #64748b;
     transition: all 0.3s ease;
     cursor: pointer;
   }
 
   .subtitle:hover {
-    transform: scale(1.02);
-    text-shadow: 0 0 15px rgba(59, 130, 246, 0.8), 0 0 25px rgba(96, 165, 250, 0.6);
+    color: #3b82f6;
   }
 
   .error-message {
@@ -67,32 +64,31 @@ export const UserManagementStyled = styled.div`
   .search-input {
     width: 100%;
     padding: 12px 16px;
-    border: 2px solid #cbccc6;
+    border: 2px solid #e2e8f0;
     border-radius: 12px;
     font-size: 16px;
     background: white;
-    color: #51b6ab;
+    color: #1e293b;
     outline: none;
     transition: all 0.3s ease;
   }
 
   .search-input:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
   }
 
   .search-input:focus {
     border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
-    transform: translateY(-3px);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
   }
 
   .filter-select {
     padding: 12px 16px;
-    border: 2px solid #cbccc6;
+    border: 2px solid #e2e8f0;
     border-radius: 12px;
     background: white;
-    color: #51b6ab;
+    color: #1e293b;
     font-weight: 500;
     outline: none;
     cursor: pointer;
@@ -100,14 +96,13 @@ export const UserManagementStyled = styled.div`
   }
 
   .filter-select:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
   }
 
   .filter-select:focus {
     border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(59, 130, 246, 0.3);
-    transform: translateY(-3px);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
   }
 
   .stats {
@@ -133,10 +128,8 @@ export const UserManagementStyled = styled.div`
   }
 
   .stat-card:hover {
-    transform: translateY(-10px) scale(1.05);
-    background: rgba(59, 130, 246, 0.1);
-    border-color: rgba(59, 130, 246, 0.4);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), 0 0 25px rgba(59, 130, 246, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
   }
 
   .stat-card:hover .stat-number {
@@ -147,13 +140,14 @@ export const UserManagementStyled = styled.div`
   .stat-number {
     font-size: 2.5rem;
     font-weight: 800;
-    color: #51b6ab;
+    color: #1e293b;
     margin-bottom: 5px;
+    transition: all 0.3s ease;
   }
 
   .stat-label {
     font-size: 1rem;
-    color: #cbccc6;
+    color: #64748b;
     font-weight: 500;
   }
 
@@ -178,7 +172,7 @@ export const UserManagementStyled = styled.div`
   .table-header {
     display: grid;
     grid-template-columns: 2fr 2fr 1fr 1fr 2fr;
-    background: #51b6ab;
+    background: #3b82f6;
     color: white;
     font-weight: 600;
     padding: 20px;
@@ -197,8 +191,7 @@ export const UserManagementStyled = styled.div`
   }
 
   .table-row:hover {
-    background: rgba(59, 130, 246, 0.1);
-    transform: translateX(5px);
+    background: rgba(59, 130, 246, 0.05);
   }
 
   .table-row:last-child {
@@ -209,7 +202,7 @@ export const UserManagementStyled = styled.div`
     padding: 0 10px;
     display: flex;
     align-items: center;
-    color: #51b6ab;
+    color: #1e293b;
   }
 
   .user-cell {
@@ -240,7 +233,7 @@ export const UserManagementStyled = styled.div`
 
   .user-name {
     font-weight: 600;
-    color: #51b6ab;
+    color: #1e293b;
   }
 
   .role-badge {
@@ -260,12 +253,12 @@ export const UserManagementStyled = styled.div`
   }
 
   .role-badge.user {
-    background: #e8ddaf;
-    color: #51b6ab;
+    background: #f0f9ff;
+    color: #0369a1;
   }
 
   .role-badge.admin {
-    background: #4399c5;
+    background: #3b82f6;
     color: white;
   }
 
@@ -275,10 +268,10 @@ export const UserManagementStyled = styled.div`
 
   .role-select {
     padding: 6px 10px;
-    border: 2px solid #cbccc6;
+    border: 2px solid #e2e8f0;
     border-radius: 8px;
     background: white;
-    color: #51b6ab;
+    color: #1e293b;
     font-size: 0.9rem;
     outline: none;
     cursor: pointer;
@@ -286,9 +279,8 @@ export const UserManagementStyled = styled.div`
   }
 
   .role-select:hover {
-    transform: translateY(-2px);
     border-color: #3b82f6;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
   }
 
   .delete-btn {
@@ -312,7 +304,7 @@ export const UserManagementStyled = styled.div`
   .no-users {
     text-align: center;
     padding: 60px 20px;
-    color: #cbccc6;
+    color: #64748b;
     font-size: 1.1rem;
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(20px);
@@ -321,12 +313,9 @@ export const UserManagementStyled = styled.div`
     max-width: 1200px;
     margin: 0 auto;
     transition: all 0.3s ease;
-    cursor: pointer;
   }
 
   .no-users:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
     border-color: rgba(59, 130, 246, 0.3);
   }
 
@@ -336,8 +325,138 @@ export const UserManagementStyled = styled.div`
     align-items: center;
     height: 100vh;
     font-size: 1.2rem;
-    color: #51b6ab;
+    color: #64748b;
     font-weight: 600;
+  }
+
+  .messages-section {
+    margin-top: 60px;
+  }
+
+  .messages-table {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+    transition: all 0.4s ease;
+  }
+
+  .messages-table:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.15), 0 0 30px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+
+  .no-messages {
+    text-align: center;
+    padding: 40px 20px;
+    color: #64748b;
+    font-size: 1rem;
+  }
+
+  .status-badge.unread {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status-badge.read {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .status-badge.replied {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .table-row.clickable {
+    cursor: pointer;
+  }
+
+  .table-row.clickable:hover {
+    background: rgba(59, 130, 246, 0.1);
+    transform: translateX(5px);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+  }
+
+  .modal-header h3 {
+    color: #1e293b;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn:hover {
+    color: #ef4444;
+  }
+
+  .modal-body p {
+    margin-bottom: 10px;
+    color: #1e293b;
+  }
+
+  .message-content {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+  }
+
+  .message-content p {
+    margin-top: 10px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #1e293b;
   }
 
   @keyframes fadeIn {
@@ -360,7 +479,10 @@ export const UserManagementStyled = styled.div`
       flex-direction: column;
     }
 
-    .table-header,
+    .table-header {
+      display: none;
+    }
+
     .table-row {
       grid-template-columns: 1fr;
       gap: 10px;

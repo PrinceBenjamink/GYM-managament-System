@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ContactStyled } from '../styles/Contact.js';
+import api from '../services/api.js';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -8,6 +9,9 @@ const Contact = () => {
     subject: '',
     message: ''
   });
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState('');
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({
@@ -16,10 +20,24 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Message sent successfully!');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setLoading(true);
+    setError('');
+    setSuccess('');
+
+    try {
+      const response = await api.post('/messages', formData);
+      
+      if (response.data.success) {
+        setSuccess('Message sent successfully!');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      }
+    } catch (err) {
+      setError('Failed to send message. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -33,6 +51,9 @@ const Contact = () => {
         <div className="main-section">
           <form className="contact-form" onSubmit={handleSubmit}>
             <h3 className="form-title">Send us a Message</h3>
+            
+            {success && <div className="success-message">{success}</div>}
+            {error && <div className="error-message">{error}</div>}
 
             <div className="form-row">
               <input
@@ -75,8 +96,8 @@ const Contact = () => {
               required
             />
 
-            <button type="submit" className="submit-btn">
-              Send Message
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? 'Sending...' : 'Send Message'}
             </button>
           </form>
           

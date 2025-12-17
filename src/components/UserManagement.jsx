@@ -1,15 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { UserManagementStyled } from '../styles/UserManagement.js';
+import api from '../services/api.js';
 
 const UserManagement = () => {
   const [users, setUsers] = useState([]);
+  const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [messagesLoading, setMessagesLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterRole, setFilterRole] = useState('all');
+  const [selectedMessage, setSelectedMessage] = useState(null);
+  const [showMessageModal, setShowMessageModal] = useState(false);
 
   useEffect(() => {
     fetchUsers();
+    fetchMessages();
   }, []);
 
   const fetchUsers = async () => {
@@ -38,6 +44,60 @@ const UserManagement = () => {
       setError('Failed to fetch users');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchMessages = async () => {
+    try {
+      const userData = localStorage.getItem('user');
+      if (!userData) {
+        setError('Please login first');
+        return;
+      }
+      
+      const user = JSON.parse(userData);
+      const response = await api.get('/messages', {
+        headers: {
+          'Authorization': `Bearer ${user.token}`
+        }
+      });
+      
+      if (response.data.success) {
+        setMessages(response.data.data);
+      }
+    } catch (error) {
+      console.error('Error fetching messages:', error);
+    } finally {
+      setMessagesLoading(false);
+    }
+  };
+
+  const handleMessageClick = async (message) => {
+    setSelectedMessage(message);
+    setShowMessageModal(true);
+    
+    // Update status to read if it's unread
+    if (message.status === 'unread') {
+      try {
+        const userData = localStorage.getItem('user');
+        const user = JSON.parse(userData);
+        
+        await api.put(`/messages/${message._id}/status`, 
+          { status: 'read' },
+          {
+            headers: {
+              'Authorization': `Bearer ${user.token}`
+            }
+          }
+        );
+        
+        // Update local state
+        setMessages(messages.map(m => 
+          m._id === message._id ? { ...m, status: 'read' } : m
+        ));
+      } catch (error) {
+        console.error('Error updating message status:', error);
+      }
     }
   };
 
@@ -203,6 +263,78 @@ const UserManagement = () => {
             No users found matching your criteria.
           </div>
         ) : null}
+
+        <div className="messages-section">
+          <div className="header">
+            <h2 className="title">Contact Messages</h2>
+            <p className="subtitle">Messages from users</p>
+          </div>
+
+          {messagesLoading ? (
+            <div className="loading">Loading messages...</div>
+          ) : (
+            <div className="messages-table">
+              <div className="table-header">
+                <div className="header-cell">Name</div>
+                <div className="header-cell">Email</div>
+                <div className="header-cell">Subject</div>
+                <div className="header-cell">Date</div>
+                <div className="header-cell">Status</div>
+              </div>
+              
+              {messages.map(message => (
+                <div 
+                  key={message._id} 
+                  className="table-row clickable" 
+                  onClick={() => handleMessageClick(message)}
+                >
+                  <div className="cell">{message.name}</div>
+                  <div className="cell">{message.email}</div>
+                  <div className="cell">{message.subject}</div>
+                  <div className="cell">
+                    {new Date(message.createdAt).toLocaleDateString()}
+                  </div>
+                  <div className="cell">
+                    <span className={`status-badge ${message.status}`}>
+                      {message.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+              
+              {messages.length === 0 && (
+                <div className="no-messages">
+                  No messages found.
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {showMessageModal && selectedMessage && (
+          <div className="modal-overlay" onClick={() => setShowMessageModal(false)}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h3>Message from {selectedMessage.name}</h3>
+                <button 
+                  className="close-btn" 
+                  onClick={() => setShowMessageModal(false)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="modal-body">
+                <p><strong>From:</strong> {selectedMessage.email}</p>
+                <p><strong>Subject:</strong> {selectedMessage.subject}</p>
+                <p><strong>Date:</strong> {new Date(selectedMessage.createdAt).toLocaleString()}</p>
+                <div className="message-content">
+                  <strong>Message:</strong>
+                  <p>{selectedMessage.message}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </UserManagementStyled>
   );

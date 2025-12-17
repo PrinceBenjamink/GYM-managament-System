@@ -157,6 +157,26 @@ export const ContactStyled = styled.div`
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
   }
 
+  .success-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 600;
+  }
+
   .image-section {
     flex: 1;
   }

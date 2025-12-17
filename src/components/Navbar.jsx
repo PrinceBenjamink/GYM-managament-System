@@ -137,15 +137,7 @@ const Navbar = () => {
           </>
         ) : (
           <>
-            <li>
-              <Link
-                to="/dashboard"
-                className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Dashboard
-              </Link>
-            </li>
+
             <li>
               <Link
                 to="/profile"

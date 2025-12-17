@@ -42,7 +42,7 @@ const Register = () => {
         localStorage.setItem('user', JSON.stringify(response.data));
         localStorage.setItem('token', response.data.token);
         window.dispatchEvent(new Event('userUpdate'));
-        navigate('/dashboard');
+        navigate('/');
       }
     } catch (err) {
       const errorMessage = err.response?.data?.message || 'Registration failed. Please try again.';
@@ -117,6 +117,7 @@ const Register = () => {
                   className="input"
                 >
                   <option value="user">Member</option>
+                  <option value="trainer">Trainer</option>
                   <option value="admin">Admin</option>
                 </select>
               </div>
