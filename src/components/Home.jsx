@@ -19,7 +19,7 @@ const Home = () => {
                 Experience world-class fitness facilities with certified personal trainers, cutting-edge equipment, and comprehensive wellness programs designed for optimal results.
               </p>
               <div className="hero-buttons">
-                <Link to="/register" className="btn-primary">
+                <Link to="/plans" className="btn-primary">
                   Begin Membership
                 </Link>
                 <Link to="/about" className="btn-secondary">

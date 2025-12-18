@@ -36,7 +36,7 @@ const About = () => {
               </div>
             </div>
             <div className="section-image">
-              <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=600&h=400&fit=crop" alt="Our Mission" />
+              <img src="https://plus.unsplash.com/premium_photo-1661301057249-bd008eebd06a?q=80&w=1170&auto=format&fit=crop" alt="Our Mission" />
             </div>
           </div>
 
