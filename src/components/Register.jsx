@@ -118,7 +118,6 @@ const Register = () => {
                 >
                   <option value="user">Member</option>
                   <option value="trainer">Trainer</option>
-                  <option value="admin">Admin</option>
                 </select>
               </div>
               <button

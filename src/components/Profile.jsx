@@ -10,6 +10,8 @@ const Profile = () => {
   const [editForm, setEditForm] = useState({ name: '', email: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [profileImage, setProfileImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
   const navigate = useNavigate();
   const { colors } = useTheme();
 
@@ -19,10 +21,25 @@ const Profile = () => {
       const parsedUser = JSON.parse(userData);
       setUser(parsedUser);
       setEditForm({ name: parsedUser.name, email: parsedUser.email });
+      fetchUserProfile(parsedUser.id || parsedUser._id);
     } else {
       navigate('/login');
     }
   }, [navigate]);
+
+  const fetchUserProfile = async (userId) => {
+    try {
+      const response = await api.get(`/users/${userId}`);
+      if (response.data.success) {
+        const updatedUser = response.data.data;
+        setUser(updatedUser);
+        // Update localStorage with fresh data
+        localStorage.setItem('user', JSON.stringify(updatedUser));
+      }
+    } catch (error) {
+      console.error('Error fetching user profile:', error);
+    }
+  };
 
   const handleLogout = () => {
     if (window.confirm('Are you sure you want to logout?')) {
@@ -50,13 +67,28 @@ const Profile = () => {
 
     setLoading(true);
     try {
-      const response = await api.put(`/users/${user.id}`, editForm);
+      const updateData = {
+        name: editForm.name,
+        email: editForm.email
+      };
+      
+      if (profileImage && imagePreview) {
+        updateData.profileImage = imagePreview;
+      }
+
+      const response = await api.put(`/users/${user.id || user._id}`, updateData);
+      
       if (response.data.success) {
         const updatedUser = { ...user, ...editForm };
+        if (imagePreview) {
+          updatedUser.profileImage = imagePreview;
+        }
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
         setIsEditing(false);
         setError('');
+        setProfileImage(null);
+        setImagePreview(null);
       }
     } catch (error) {
       setError(error.response?.data?.message || 'Failed to update profile');
@@ -67,6 +99,22 @@ const Profile = () => {
 
   const handleInputChange = (e) => {
     setEditForm({ ...editForm, [e.target.name]: e.target.value });
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setProfileImage(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleImageUpload = () => {
+    document.getElementById('imageInput').click();
   };
 
   if (!user) {
@@ -93,15 +141,22 @@ const Profile = () => {
           <div className="avatar-section">
             <div className="avatar-container">
               <img
-                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                src={imagePreview || user.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(
                   user.name
                 )}&size=180&background=3b82f6&color=fff&bold=true`}
                 alt="Profile"
                 className="avatar"
               />
-              <button className="edit-avatar-button" title="Edit Avatar">
+              <button className="edit-avatar-button" title="Edit Avatar" onClick={handleImageUpload}>
                 <i className="fas fa-camera"></i>
               </button>
+              <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                onChange={handleImageChange}
+                style={{ display: 'none' }}
+              />
             </div>
             <div className="user-name">{user.name}</div>
             <div className="user-role">Premium Member</div>
@@ -159,7 +214,7 @@ const Profile = () => {
                 <label className="label">
                   <i className="fas fa-id-card"></i> User ID
                 </label>
-                <div className="value">{user.id}</div>
+                <div className="value">{user.id || user._id}</div>
               </div>
               <div className="info">
                 <label className="label">
@@ -181,24 +236,41 @@ const Profile = () => {
               <h3 className="section-title">Membership Plan</h3>
               <div style={{ background: '#f0f9ff', padding: '20px', borderRadius: '12px', border: '2px solid #3b82f6' }}>
                 <div style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1e293b', marginBottom: '10px' }}>
-                  {user.membershipPlan.name}
+                  {user.membershipPlan.name || user.membershipPlan}
                 </div>
                 <div style={{ fontSize: '1.2rem', fontWeight: '600', color: '#3b82f6', marginBottom: '15px' }}>
-                  {user.membershipPlan.price}
+                  {user.membershipPlan.price || 'Premium Plan'}
                 </div>
-                <div style={{ color: '#64748b' }}>
-                  <strong>Features:</strong>
-                  <ul style={{ marginTop: '10px', paddingLeft: '20px' }}>
-                    {user.membershipPlan.features.map((feature, index) => (
-                      <li key={index} style={{ marginBottom: '5px' }}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
+                {user.membershipPlan.features && (
+                  <div style={{ color: '#64748b' }}>
+                    <strong>Features:</strong>
+                    <ul style={{ marginTop: '10px', paddingLeft: '20px' }}>
+                      {user.membershipPlan.features.map((feature, index) => (
+                        <li key={index} style={{ marginBottom: '5px' }}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {user.planStartDate && (
                   <div style={{ marginTop: '15px', color: '#64748b', fontSize: '0.9rem' }}>
                     <strong>Active since:</strong> {new Date(user.planStartDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {user.assignedTrainer && (
+            <div className="info-section">
+              <h3 className="section-title">Assigned Trainer</h3>
+              <div style={{ background: '#f0fdf4', padding: '20px', borderRadius: '12px', border: '2px solid #10b981' }}>
+                <div style={{ fontSize: '1.3rem', fontWeight: '600', color: '#1e293b', marginBottom: '10px' }}>
+                  <i className="fas fa-user-tie" style={{ marginRight: '10px', color: '#10b981' }}></i>
+                  {user.assignedTrainer.name || user.assignedTrainer}
+                </div>
+                <div style={{ color: '#64748b', fontSize: '0.9rem' }}>
+                  Your personal trainer for guidance and support
+                </div>
               </div>
             </div>
           )}

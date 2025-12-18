@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { getPlans, createPlan, updatePlan, deletePlan } from '../services/planApi.js';
 import { PlansStyled } from '../styles/Plans.js';
@@ -8,6 +8,7 @@ import api from '../services/api.js';
 
 const Plans = () => {
   const { colors } = useTheme();
+  const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem('user') || 'null');
   const [editingPlan, setEditingPlan] = useState(null);
   const [plans, setPlans] = useState([]);
@@ -111,24 +112,13 @@ const Plans = () => {
     }
   };
 
-  const handleSelectPlan = async (planId) => {
+  const handleSelectPlan = (plan) => {
     if (!user) {
       toast.error('Please login to select a plan');
       return;
     }
-    
-    try {
-      const response = await api.put(`/users/${user.id}/plan`, { planId });
-      if (response.data.success) {
-        toast.success('Plan selected successfully!');
-        // Update user data in localStorage
-        const updatedUser = { ...user, membershipPlan: response.data.data.membershipPlan };
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        window.dispatchEvent(new Event('userUpdate'));
-      }
-    } catch (error) {
-      toast.error('Failed to select plan');
-    }
+
+    navigate('/payment', { state: { plan } });
   };
 
   const removeFeature = (index) => {
@@ -189,7 +179,7 @@ const Plans = () => {
               ) : (
                 user ? (
                   <button
-                    onClick={() => handleSelectPlan(plan._id)}
+                    onClick={() => handleSelectPlan(plan)}
                     className="join-button"
                   >
                     Select Plan

@@ -171,7 +171,7 @@ export const UserManagementStyled = styled.div`
 
   .table-header {
     display: grid;
-    grid-template-columns: 2fr 2fr 1fr 1fr 2fr;
+    grid-template-columns: 2fr 2fr 1fr 1fr 1fr;
     background: #3b82f6;
     color: white;
     font-weight: 600;
@@ -184,7 +184,7 @@ export const UserManagementStyled = styled.div`
 
   .table-row {
     display: grid;
-    grid-template-columns: 2fr 2fr 1fr 1fr 2fr;
+    grid-template-columns: 2fr 2fr 1fr 1fr 1fr;
     padding: 20px;
     border-bottom: 1px solid #e8ddaf;
     transition: background-color 0.3s ease;

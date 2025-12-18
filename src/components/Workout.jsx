@@ -28,13 +28,21 @@ const Workout = () => {
   const fetchWorkouts = async () => {
     try {
       const userData = localStorage.getItem('user');
-      const response = await api.get('/workouts');
+      const user = userData ? JSON.parse(userData) : null;
+      
+      const params = new URLSearchParams();
+      if (user) {
+        params.append('userId', user.id || user._id);
+        params.append('role', user.role);
+      }
+      
+      const response = await api.get(`/workouts?${params.toString()}`);
       if (response.data.success) {
         // Filter out completed workouts for regular users
-        const user = userData ? JSON.parse(userData) : null;
-        const filteredWorkouts = user && user.role === 'admin' ? 
-          response.data.data : 
-          response.data.data.filter(workout => !workout.completed);
+        let filteredWorkouts = response.data.data;
+        if (user && user.role === 'user') {
+          filteredWorkouts = response.data.data.filter(workout => !workout.isCompleted);
+        }
         setWorkouts(filteredWorkouts);
       } else {
         setError('Failed to fetch workouts');
@@ -49,9 +57,11 @@ const Workout = () => {
 
   const handleCompleteWorkout = async (workoutId) => {
     try {
-      const response = await api.put(`/workouts/${workoutId}/complete`);
+      const response = await api.put(`/workouts/${workoutId}/complete`, {
+        userId: user.id || user._id
+      });
       if (response.data.success) {
-        // Remove completed workout from the list
+        // Remove completed workout from user's view
         setWorkouts(workouts.filter(workout => workout._id !== workoutId));
       } else {
         setError('Failed to complete workout');
@@ -83,7 +93,7 @@ const Workout = () => {
     try {
       const workoutData = {
         ...newWorkout,
-        trainer: user?._id
+        trainer: user?.id || user?._id
       };
       const response = await api.post('/workouts', workoutData);
       if (response.data.success) {
@@ -123,25 +133,42 @@ const Workout = () => {
 
 
 
+  const [screenSize, setScreenSize] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      setScreenSize({
+        width: window.innerWidth,
+        height: window.innerHeight
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const containerStyle = {
     minHeight: '100vh',
     background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    padding: window.innerWidth <= 480 ? '80px 10px 10px' : window.innerWidth <= 768 ? '90px 15px 15px' : '100px 20px 20px'
+    padding: screenSize.width <= 480 ? '80px 10px 10px' : screenSize.width <= 768 ? '90px 15px 15px' : '100px 20px 20px'
   };
 
   const headerStyle = {
     background: 'rgba(255, 255, 255, 0.15)',
     backdropFilter: 'blur(20px)',
     border: '1px solid rgba(255, 255, 255, 0.2)',
-    padding: window.innerWidth <= 480 ? '20px' : window.innerWidth <= 768 ? '30px' : '40px',
-    borderRadius: window.innerWidth <= 480 ? '15px' : '25px',
+    padding: screenSize.width <= 480 ? '20px' : screenSize.width <= 768 ? '30px' : '40px',
+    borderRadius: screenSize.width <= 480 ? '15px' : '25px',
     boxShadow: '0 25px 50px rgba(0, 0, 0, 0.2)',
-    marginBottom: window.innerWidth <= 480 ? '30px' : '50px',
+    marginBottom: screenSize.width <= 480 ? '30px' : '50px',
     textAlign: 'center'
   };
 
   const titleStyle = {
-    fontSize: window.innerWidth <= 480 ? '2rem' : window.innerWidth <= 768 ? '2.5rem' : '3rem',
+    fontSize: screenSize.width <= 480 ? '2rem' : screenSize.width <= 768 ? '2.5rem' : '3rem',
     fontWeight: '800',
     color: '#ffffff',
     marginBottom: '15px',
@@ -185,8 +212,8 @@ const Workout = () => {
     background: 'rgba(255, 255, 255, 0.95)',
     backdropFilter: 'blur(20px)',
     border: '1px solid rgba(255, 255, 255, 0.3)',
-    padding: window.innerWidth <= 480 ? '20px' : window.innerWidth <= 768 ? '25px' : '30px',
-    borderRadius: window.innerWidth <= 480 ? '15px' : '25px',
+    padding: screenSize.width <= 480 ? '20px' : screenSize.width <= 768 ? '25px' : '30px',
+    borderRadius: screenSize.width <= 480 ? '15px' : '25px',
     boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
     marginBottom: '25px',
     transition: 'all 0.3s ease'
@@ -202,9 +229,9 @@ const Workout = () => {
 
   const statsGridStyle = {
     display: 'grid',
-    gridTemplateColumns: window.innerWidth <= 480 ? '1fr' : window.innerWidth <= 768 ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: window.innerWidth <= 480 ? '15px' : '20px',
-    marginBottom: window.innerWidth <= 480 ? '30px' : '40px'
+    gridTemplateColumns: screenSize.width <= 480 ? '1fr' : screenSize.width <= 768 ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: screenSize.width <= 480 ? '15px' : '20px',
+    marginBottom: screenSize.width <= 480 ? '30px' : '40px'
   };
 
   const statCardStyle = {
@@ -274,8 +301,8 @@ const Workout = () => {
       </div>
 
       {showAddForm && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: window.innerWidth <= 480 ? '10px' : '20px' }}>
-          <div style={{ background: 'white', padding: window.innerWidth <= 480 ? '20px' : '30px', borderRadius: window.innerWidth <= 480 ? '15px' : '20px', maxWidth: window.innerWidth <= 480 ? '95vw' : '600px', width: '100%', maxHeight: '90vh', overflow: 'auto' }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: screenSize.width <= 480 ? '10px' : '20px' }}>
+          <div style={{ background: 'white', padding: screenSize.width <= 480 ? '20px' : '30px', borderRadius: screenSize.width <= 480 ? '15px' : '20px', maxWidth: screenSize.width <= 480 ? '95vw' : '600px', width: '100%', maxHeight: '90vh', overflow: 'auto' }}>
             <h3 style={{ marginBottom: '20px', color: '#1e293b' }}>Add New Workout</h3>
 
             <div style={{ marginBottom: '15px' }}>
@@ -331,8 +358,8 @@ const Workout = () => {
 
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: window.innerWidth <= 768 ? '1fr' : window.innerWidth <= 1024 ? 'repeat(auto-fit, minmax(300px, 1fr))' : 'repeat(auto-fit, minmax(350px, 1fr))', 
-        gap: window.innerWidth <= 480 ? '15px' : '25px' 
+        gridTemplateColumns: screenSize.width <= 768 ? '1fr' : screenSize.width <= 1024 ? 'repeat(auto-fit, minmax(300px, 1fr))' : 'repeat(auto-fit, minmax(350px, 1fr))', 
+        gap: screenSize.width <= 480 ? '15px' : '25px' 
       }}>
         {workouts.length === 0 ? (
           <div style={{ gridColumn: '1 / -1', textAlign: 'center', background: 'rgba(255, 255, 255, 0.15)', backdropFilter: 'blur(20px)', padding: '60px', borderRadius: '25px', color: 'rgba(255, 255, 255, 0.9)' }}>
@@ -376,6 +403,19 @@ const Workout = () => {
                 </div>
               )}
               
+              {workout.completedBy && workout.completedBy.length > 0 && (
+                <div style={{ background: '#f0f9ff', padding: '15px', borderRadius: '8px', border: '1px solid #0ea5e9', marginTop: '15px' }}>
+                  <h4 style={{ color: '#0369a1', marginBottom: '10px' }}>✅ Completed by:</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {workout.completedBy.map((completion, index) => (
+                      <span key={index} style={{ background: '#10b981', color: 'white', padding: '4px 12px', borderRadius: '20px', fontSize: '0.875rem' }}>
+                        {completion.user?.name || 'User'}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              
               <div style={{ marginTop: '15px', textAlign: 'center' }}>
                 {(user?.role === 'admin' || user?.role === 'trainer') ? (
                   <button 
@@ -402,7 +442,7 @@ const Workout = () => {
                     🗑️ Remove Workout
                   </button>
                 ) : (
-                  !workout.completed ? (
+                  !workout.isCompleted ? (
                     <button 
                       onClick={() => handleCompleteWorkout(workout._id)}
                       style={{

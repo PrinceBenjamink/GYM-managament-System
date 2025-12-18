@@ -13,6 +13,7 @@ import Dashboard from './components/Dashboard.jsx';
 import Profile from './components/Profile.jsx';
 import Workout from './components/Workout.jsx';
 import Plans from './components/Plans.jsx';
+import Payment from './components/Payment.jsx';
 
 import Members from './components/Members.jsx';
 import UserManagement from './components/UserManagement.jsx';
@@ -52,6 +53,7 @@ const App = () => {
               <Route path="/profile" element={<Profile />} />
               <Route path="/workout" element={<Workout />} />
               <Route path="/plans" element={<Plans />} />
+              <Route path="/payment" element={<Payment />} />
 
               <Route path="/members" element={<Members />} />
               <Route path="/user-management" element={

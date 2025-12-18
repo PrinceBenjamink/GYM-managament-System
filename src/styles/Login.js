@@ -6,7 +6,7 @@ export const LoginStyled = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(rgba(30, 41, 59, 0.3), rgba(59, 130, 246, 0.3)), url('https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?w=1920&h=1080&fit=crop');
+    background: linear-gradient(rgba(30, 41, 59, 0.3), rgba(59, 130, 246, 0.3)), url('https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?w=1920&h=1080&fit=crop');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

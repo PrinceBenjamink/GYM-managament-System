@@ -4,6 +4,7 @@ import api from '../services/api.js';
 
 const UserManagement = () => {
   const [users, setUsers] = useState([]);
+  const [trainers, setTrainers] = useState([]);
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [messagesLoading, setMessagesLoading] = useState(true);
@@ -12,10 +13,19 @@ const UserManagement = () => {
   const [filterRole, setFilterRole] = useState('all');
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [showMessageModal, setShowMessageModal] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
-    fetchUsers();
-    fetchMessages();
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      const user = JSON.parse(userData);
+      setCurrentUser(user);
+      fetchUsers();
+      if (user.role === 'admin') {
+        fetchTrainers();
+        fetchMessages();
+      }
+    }
   }, []);
 
   const fetchUsers = async () => {
@@ -36,7 +46,18 @@ const UserManagement = () => {
       const data = await response.json();
       
       if (data.success) {
-        setUsers(data.data);
+        const userData = localStorage.getItem('user');
+        const currentUser = JSON.parse(userData);
+        
+        if (currentUser.role === 'admin') {
+          // Admin sees all regular users
+          setUsers(data.data.filter(user => user.role === 'user'));
+        } else if (currentUser.role === 'trainer') {
+          // Trainer sees only assigned users
+          setUsers(data.data.filter(user => 
+            user.role === 'user' && user.assignedTrainer === currentUser.id
+          ));
+        }
       } else {
         setError(data.message);
       }
@@ -44,6 +65,49 @@ const UserManagement = () => {
       setError('Failed to fetch users');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchTrainers = async () => {
+    try {
+      const userData = localStorage.getItem('user');
+      const user = JSON.parse(userData);
+      const response = await fetch('http://localhost:5000/api/users', {
+        headers: {
+          'Authorization': `Bearer ${user.token}`
+        }
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setTrainers(data.data.filter(user => user.role === 'trainer'));
+      }
+    } catch (error) {
+      console.error('Error fetching trainers:', error);
+    }
+  };
+
+  const assignTrainer = async (userId, trainerId) => {
+    try {
+      const userData = localStorage.getItem('user');
+      const user = JSON.parse(userData);
+      const response = await fetch(`http://localhost:5000/api/users/${userId}/assign-trainer`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${user.token}`
+        },
+        body: JSON.stringify({ trainerId })
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        fetchUsers(); // Refresh users list
+      } else {
+        setError(data.message);
+      }
+    } catch (error) {
+      setError('Failed to assign trainer');
     }
   };
 
@@ -194,7 +258,7 @@ const UserManagement = () => {
           >
             <option value="all">All Roles</option>
             <option value="user">Users</option>
-            <option value="admin">Admins</option>
+            <option value="trainer">Trainers</option>
           </select>
         </div>
 
@@ -210,16 +274,21 @@ const UserManagement = () => {
         </div>
 
         <div className="users-table">
-          <div className="table-header">
+          <div className="table-header" style={{
+            gridTemplateColumns: currentUser?.role === 'admin' ? '2fr 2fr 1fr 1.5fr 1fr 1fr' : '2fr 2fr 1fr 1fr 1fr'
+          }}>
             <div className="header-cell">User</div>
             <div className="header-cell">Email</div>
             <div className="header-cell">Role</div>
+            {currentUser?.role === 'admin' && <div className="header-cell">Trainer</div>}
             <div className="header-cell">Joined</div>
             <div className="header-cell">Actions</div>
           </div>
           
           {filteredUsers.map(user => (
-            <div key={user._id} className="table-row">
+            <div key={user._id} className="table-row" style={{
+              gridTemplateColumns: currentUser?.role === 'admin' ? '2fr 2fr 1fr 1.5fr 1fr 1fr' : '2fr 2fr 1fr 1fr 1fr'
+            }}>
               <div className="cell user-cell">
                 <div className="user-avatar">{user.name.charAt(0).toUpperCase()}</div>
                 <div className="user-name">{user.name}</div>
@@ -230,19 +299,26 @@ const UserManagement = () => {
                   {user.role}
                 </span>
               </div>
+              {currentUser?.role === 'admin' && (
+                <div className="cell">
+                  <select
+                    value={user.assignedTrainer || ''}
+                    onChange={(e) => assignTrainer(user._id, e.target.value)}
+                    className="trainer-select"
+                  >
+                    <option value="">No Trainer</option>
+                    {trainers.map(trainer => (
+                      <option key={trainer._id} value={trainer._id}>
+                        {trainer.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div className="cell">
                 {new Date(user.createdAt).toLocaleDateString()}
               </div>
               <div className="cell actions-cell">
-                <select 
-                  value={user.role} 
-                  onChange={(e) => updateUserRole(user._id, e.target.value)}
-                  className="role-select"
-                >
-                  <option value="user">User</option>
-                  <option value="admin">Admin</option>
-                </select>
-                
                 <button 
                   onClick={() => deleteUser(user._id)}
                   className="delete-btn"
@@ -264,52 +340,54 @@ const UserManagement = () => {
           </div>
         ) : null}
 
-        <div className="messages-section">
-          <div className="header">
-            <h2 className="title">Contact Messages</h2>
-            <p className="subtitle">Messages from users</p>
-          </div>
-
-          {messagesLoading ? (
-            <div className="loading">Loading messages...</div>
-          ) : (
-            <div className="messages-table">
-              <div className="table-header">
-                <div className="header-cell">Name</div>
-                <div className="header-cell">Email</div>
-                <div className="header-cell">Subject</div>
-                <div className="header-cell">Date</div>
-                <div className="header-cell">Status</div>
-              </div>
-              
-              {messages.map(message => (
-                <div 
-                  key={message._id} 
-                  className="table-row clickable" 
-                  onClick={() => handleMessageClick(message)}
-                >
-                  <div className="cell">{message.name}</div>
-                  <div className="cell">{message.email}</div>
-                  <div className="cell">{message.subject}</div>
-                  <div className="cell">
-                    {new Date(message.createdAt).toLocaleDateString()}
-                  </div>
-                  <div className="cell">
-                    <span className={`status-badge ${message.status}`}>
-                      {message.status}
-                    </span>
-                  </div>
-                </div>
-              ))}
-              
-              {messages.length === 0 && (
-                <div className="no-messages">
-                  No messages found.
-                </div>
-              )}
+        {currentUser?.role === 'admin' && (
+          <div className="messages-section">
+            <div className="header">
+              <h2 className="title">Contact Messages</h2>
+              <p className="subtitle">Messages from users</p>
             </div>
-          )}
-        </div>
+
+            {messagesLoading ? (
+              <div className="loading">Loading messages...</div>
+            ) : (
+              <div className="messages-table">
+                <div className="table-header">
+                  <div className="header-cell">Name</div>
+                  <div className="header-cell">Email</div>
+                  <div className="header-cell">Subject</div>
+                  <div className="header-cell">Date</div>
+                  <div className="header-cell">Status</div>
+                </div>
+                
+                {messages.map(message => (
+                  <div 
+                    key={message._id} 
+                    className="table-row clickable" 
+                    onClick={() => handleMessageClick(message)}
+                  >
+                    <div className="cell">{message.name}</div>
+                    <div className="cell">{message.email}</div>
+                    <div className="cell">{message.subject}</div>
+                    <div className="cell">
+                      {new Date(message.createdAt).toLocaleDateString()}
+                    </div>
+                    <div className="cell">
+                      <span className={`status-badge ${message.status}`}>
+                        {message.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+                
+                {messages.length === 0 && (
+                  <div className="no-messages">
+                    No messages found.
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {showMessageModal && selectedMessage && (
           <div className="modal-overlay" onClick={() => setShowMessageModal(false)}>

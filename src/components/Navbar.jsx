@@ -104,15 +104,17 @@ const Navbar = () => {
             Contact
           </Link>
         </li>
-        <li>
-          <Link
-            to="/plans"
-            className={`nav-link ${isActive('/plans') ? 'active' : ''}`}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Plans
-          </Link>
-        </li>
+        {user?.role !== 'trainer' && (
+          <li>
+            <Link
+              to="/plans"
+              className={`nav-link ${isActive('/plans') ? 'active' : ''}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Plans
+            </Link>
+          </li>
+        )}
         
         {!user ? (
           <>
@@ -148,39 +150,42 @@ const Navbar = () => {
               </Link>
             </li>
             
-            <li>
-              <Link
-                to="/workout"
-                className={`nav-link ${isActive('/workout') ? 'active' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Workouts
-              </Link>
-            </li>
+            {user.role !== 'admin' && (
+              <li>
+                <Link
+                  to="/workout"
+                  className={`nav-link ${isActive('/workout') ? 'active' : ''}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Workouts
+                </Link>
+              </li>
+            )}
             
 
             
-            {user.role === 'admin' && (
-              <>
-                <li>
-                  <Link
-                    to="/user-management"
-                    className={`nav-link ${isActive('/user-management') ? 'active' : ''}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Manage Users
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/attendance"
-                    className={`nav-link ${isActive('/attendance') ? 'active' : ''}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Attendance
-                  </Link>
-                </li>
-              </>
+            {(user.role === 'admin' || user.role === 'trainer') && (
+              <li>
+                <Link
+                  to="/user-management"
+                  className={`nav-link ${isActive('/user-management') ? 'active' : ''}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Manage Users
+                </Link>
+              </li>
+            )}
+            
+            {user.role === 'trainer' && (
+              <li>
+                <Link
+                  to="/attendance"
+                  className={`nav-link ${isActive('/attendance') ? 'active' : ''}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Attendance
+                </Link>
+              </li>
             )}
             
             <li>

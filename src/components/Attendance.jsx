@@ -38,9 +38,18 @@ const Attendance = () => {
       });
       
       if (response.data.success) {
-        setUsers(response.data.data);
-        // Initialize attendance data with all users
-        const attendanceRecords = response.data.data.map(user => ({
+        let filteredUsers = response.data.data.filter(u => u.role === 'user');
+        
+        // If user is a trainer, only show their assigned users
+        if (user.role === 'trainer') {
+          filteredUsers = filteredUsers.filter(u => 
+            u.assignedTrainer === user.id || u.assignedTrainer?._id === user.id
+          );
+        }
+        
+        setUsers(filteredUsers);
+        // Initialize attendance data with filtered users
+        const attendanceRecords = filteredUsers.map(user => ({
           id: user._id,
           userName: user.name,
           userId: user._id,
