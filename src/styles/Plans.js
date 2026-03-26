@@ -139,6 +139,7 @@ export const PlansStyled = styled.div`
   .feature-item:before {
     content: '✓';
     color: #10b981;
+    // color: #b91010;
     font-weight: bold;
   }
 

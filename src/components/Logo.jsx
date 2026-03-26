@@ -165,7 +165,7 @@ const Logo = ({ size = 40 }) => {
           fontFamily: 'system-ui, -apple-system, sans-serif'
         }}
       >
-        GYM
+        Iron Hive
       </span>
     </div>
   );

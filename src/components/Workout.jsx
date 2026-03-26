@@ -371,7 +371,7 @@ const Workout = () => {
           workouts.map((workout) => (
             <div key={workout._id} style={{ ...workoutCardStyle, marginBottom: '0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ color: '#1e293b', margin: 0, fontSize: '1.4rem' }}>🏋️ Workout - {new Date(workout.date || workout.createdAt).toLocaleDateString()}</h3>
+                <h3 style={{ color: '#1e293b', margin: 0, fontSize: '1.4rem' }}>🏋️ Workout - {new Date(workout.date || workout.createdAt).toLocaleDateString('en-GB')}</h3>
                 <span style={{ background: '#f0f9ff', color: '#0369a1', padding: '5px 12px', borderRadius: '20px', fontSize: '0.875rem' }}>
                   {workout.exercises.length} exercises
                 </span>
